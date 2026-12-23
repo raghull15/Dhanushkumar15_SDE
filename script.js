@@ -4,7 +4,7 @@ const EJS = { key: '-cawejxZaLoIR7jlN', svc: 'service_sryb28h', tpl: 'template_6
 const RESUME_ID = '1Hc1LTTLwi79trcP78PfbP44OAIZu2YHe';
 const RESUME = `https://drive.google.com/file/d/${RESUME_ID}/view?usp=sharing`;
 const RESUME_DL = `https://drive.google.com/uc?export=download&id=${RESUME_ID}`;
-const GITHUB_URL = '';
+const GITHUB_URL = 'https://github.com/raghull15';
 
 const P = [
     {

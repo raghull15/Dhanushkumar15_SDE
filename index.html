@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<nav aria-label="Main"><a href="#home" class="logo">Dhanush Kumar</a><div class="links"><a href="#about">About</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#contact">Contact</a></div><div class="tools"><button id="openNotes">Notes</button><button id="theme"></button><time id="clock"></time></div></nav>
+<nav aria-label="Main"><a href="#home" class="logo">Dhanush Kumar</a><div class="links"><a href="#about">About</a><a href="#projects">Work</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#contact">Contact</a></div><div class="tools"><span class="island" aria-hidden="true"></span><button id="theme"></button><time id="clock"></time></div></nav>
 <main>
 <header id="home" class="hero">
  <div class="intro">
@@ -25,12 +25,18 @@
  <ul class="stats rv"><li><b>1+</b>years experience</li><li><b>5+</b>projects shipped</li><li><b>2</b>internships</li><li><b>7</b>certifications</li></ul>
  <p class="rv">Status: Currently employed</p>
  <div class="chips rv" id="certs"></div>
+<p class="acts"><a class="btn" href="#experience">Experience</a><a class="btn" href="#education">Education</a></p>
 </section>
 <section id="projects"><h2 class="rv">Projects</h2><div class="grid" id="plist"></div></section>
 <section id="skills"><h2 class="rv">Skills</h2><div class="grid" id="slist"></div></section>
 <section id="experience"><h2 class="rv">Experience</h2><div id="xlist"></div></section>
+<section id="education"><h2>Education</h2><p>MCA (Master of Computer Applications)</p><p id="edc"></p></section>
+<section id="resumewin"><h2>Resume</h2><p class="acts"><a class="btn pri" target="_blank" rel="noopener" href="https://drive.google.com/file/d/1Hc1LTTLwi79trcP78PfbP44OAIZu2YHe/view">View resume</a><a class="btn" href="https://drive.google.com/uc?export=download&id=1Hc1LTTLwi79trcP78PfbP44OAIZu2YHe">Download</a></p></section>
+<section id="game"><h2>Duck Dash</h2><p>Tap the pond or press Space to flap. <button id="mute">Sound on</button></p>
+<div class="pond"><canvas id="duck" width="360" height="480" aria-label="Duck Dash game"></canvas><div id="over"><strong id="msg">Ready, duck?</strong><button class="btn pri" id="play">Play</button><button class="btn" id="share" hidden>Share score</button></div></div></section>
 <section id="contact"><h2 class="rv">Contact</h2>
  <p class="rv"><a href="mailto:dhanushkumarr1508@gmail.com">dhanushkumarr1508@gmail.com</a><br><a href="tel:+919940282826">+91 99402 82826</a><br><a href="https://github.com/raghull15" target="_blank" rel="noopener">github.com/raghull15</a></p>
+ <p><button class="btn" id="copy">Copy email</button></p>
  <form id="req" class="rv">
   <input name="from_name" placeholder="Your name" aria-label="Name" required>
   <input name="from_email" type="email" placeholder="Your email" aria-label="Email" required>
@@ -40,13 +46,10 @@
   <button class="btn pri">Send message</button><p id="toast" role="status"></p>
  </form>
 </section>
+<button id="bulb" aria-label="Pull the cord to switch the light"><i></i><b></b></button>
 </main>
-<footer>Dhanush Kumar, software developer in Chennai. <a href="#home">Back to top</a></footer>
-<dialog id="notes" aria-label="Notes">
-<header><strong>Notes</strong><button id="back">All notes</button><button id="new">New note</button><button id="del">Delete</button><button id="close">Close</button></header>
-<aside><input id="search" type="search" placeholder="Search" aria-label="Search notes"><ul id="list"></ul></aside>
-<div class="pane"><p id="empty">No note selected. Choose one or create a new note.</p><textarea id="body" aria-label="Note text" placeholder="The first line becomes the title"></textarea><small id="saved">Saved only in this browser</small></div>
-</dialog>
+<div id="dock" aria-label="Dock"></div>
+<div id="boot">Dhanush.OS</div>
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4.4.1/dist/email.min.js"></script>
 <script src="config.js"></script>
 <script src="script.js"></script>

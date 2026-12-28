@@ -1189,3 +1189,27 @@ header figure::before {
     margin-top: 1rem;
   }
 }
+header .intro,
+header .intro * {
+  text-shadow: none;
+}
+#bulb {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.glass {
+  transition:
+    fill 0.15s,
+    stroke 0.15s;
+}
+@media (max-width: 1000px) {
+  body {
+    transition: none;
+  }
+  [data-lit="1"] .glass {
+    filter: none;
+    stroke: #c98a00;
+    stroke-width: 3;
+    fill: #ffdd70;
+  }
+}

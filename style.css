@@ -1320,3 +1320,11 @@ header .portrait .frame img {
     max-width: 22em;
   }
 }
+header::before {
+  display: none;
+}
+@media (min-width: 761px) {
+  header .portrait {
+    max-width: min(600px, max(400px, 58vh));
+  }
+}

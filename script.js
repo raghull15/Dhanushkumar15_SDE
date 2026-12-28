@@ -656,7 +656,7 @@ document.querySelectorAll("main > *").forEach((s) => spy.observe(s));
 
 function conjure(el, letters) {
   if (still) return;
-  const text = el.textContent;
+  const text = el.textContent.trim().replace(/\s+/g, " ");
   let n = 0;
   el.setAttribute("aria-label", text);
   el.textContent = "";
@@ -910,3 +910,147 @@ layer.querySelector("button").onclick = stopEffect;
 addEventListener("keydown", (event) => {
   if (event.key === "Escape") stopEffect();
 });
+
+const shell = $("#console");
+const term = $(".term");
+const field = $("#cmd");
+const suggest = $("#suggest");
+const home = document.createComment("");
+term.before(home);
+home.data = "terminal";
+const commands = [
+  ...Object.keys(info),
+  "clear",
+  ...Object.keys(effects),
+  ...Object.keys(replyOnly),
+  "reboot",
+];
+let choice = -1;
+let closing = 0;
+
+function setInert(state) {
+  [...document.body.children].forEach((el) => {
+    if (el !== shell && el !== layer && el.tagName !== "SCRIPT")
+      el.inert = state;
+  });
+}
+
+function fit() {
+  const view = window.visualViewport;
+  if (!view || shell.hidden) return;
+  shell.style.height = view.height + "px";
+  shell.style.top = view.offsetTop + "px";
+}
+
+function openShell() {
+  if (!shell.hidden && shell.classList.contains("open")) return;
+  clearTimeout(closing);
+  term.classList.remove("rv", "slide");
+  shell.append(term);
+  shell.hidden = false;
+  document.documentElement.classList.add("locked");
+  setInert(true);
+  fit();
+  void shell.offsetWidth;
+  shell.classList.add("open");
+  field.focus({ preventScroll: true });
+}
+
+function closeShell() {
+  stopEffect();
+  hideSuggestions();
+  shell.classList.remove("open");
+  setInert(false);
+  document.documentElement.classList.remove("locked");
+  closing = setTimeout(
+    () => {
+      home.after(term);
+      shell.hidden = true;
+      $("#expand").focus({ preventScroll: true });
+    },
+    still ? 0 : 300,
+  );
+}
+
+function hideSuggestions() {
+  suggest.hidden = true;
+  choice = -1;
+}
+
+function showSuggestions() {
+  const typed = field.value.trim().toLowerCase();
+  const matches = typed
+    ? commands
+        .filter((name) => name.startsWith(typed) && name !== typed)
+        .slice(0, 6)
+    : [];
+  choice = -1;
+  suggest.hidden = !matches.length;
+  suggest.innerHTML = matches
+    .map((name) => `<li role="option" aria-selected="false">${name}</li>`)
+    .join("");
+}
+
+function run(name) {
+  if (busy) return;
+  field.value = name;
+  hideSuggestions();
+  $("#cli").requestSubmit();
+}
+
+const historyKeys = field.onkeydown;
+field.onkeydown = (event) => {
+  const items = [...suggest.children];
+  if (
+    !suggest.hidden &&
+    (event.key === "ArrowDown" || event.key === "ArrowUp")
+  ) {
+    event.preventDefault();
+    choice =
+      (choice +
+        (event.key === "ArrowDown" ? 1 : choice < 0 ? 0 : -1) +
+        items.length) %
+      items.length;
+    items.forEach((item, i) =>
+      item.setAttribute("aria-selected", i === choice),
+    );
+    return;
+  }
+  if (
+    !suggest.hidden &&
+    (event.key === "Enter" || (event.key === "Tab" && choice >= 0))
+  ) {
+    if (choice >= 0) field.value = items[choice].textContent;
+    if (event.key === "Tab") event.preventDefault();
+    hideSuggestions();
+    return;
+  }
+  historyKeys(event);
+};
+field.addEventListener("input", showSuggestions);
+suggest.addEventListener("pointerdown", (event) => {
+  event.preventDefault();
+  const item = event.target.closest("li");
+  if (item) run(item.textContent);
+});
+term.addEventListener("click", (event) => {
+  const tip = event.target.closest("[data-run]");
+  openShell();
+  if (tip) run(tip.dataset.run);
+});
+$("#expand").onclick = openShell;
+$("#leave").onclick = closeShell;
+document.addEventListener("click", (event) => {
+  if (event.target.closest('a[href="#command"]')) setTimeout(openShell, 50);
+});
+addEventListener(
+  "keydown",
+  (event) => {
+    if (event.key !== "Escape" || shell.hidden || busy) return;
+    if (suggest.hidden) closeShell();
+    else hideSuggestions();
+  },
+  true,
+);
+window.visualViewport?.addEventListener("resize", fit);
+window.visualViewport?.addEventListener("scroll", fit);

@@ -11,7 +11,7 @@ const P = [
 ];
 const need = ['Getting donated resources to the shelters that need them.', 'Letting a business build a chatbot on its own documents.', 'Drafting customised legal contracts.', 'Making ration distribution records tamper-resistant.', 'Selling and managing products from a mobile app.'];
 $('#plist').innerHTML = P.map(([n,d,t,f,u], i) => `<article class="project"><h3>${n}</h3><div><p class="big">${need[i]}</p><p>${d}</p><ul>${f.map(x => `<li>${x}</li>`).join('')}</ul><p class="tech">${t.join(', ')}</p>${u ? `<a class="btn" href="${u}" target="_blank" rel="noopener">Live demo</a>` : ''}</div></article>`).join('');
-const S = {"Mobile": {"Flutter": "Revstar, Fellow Founder and Shoplane.", "Dart": "Flutter apps.", "Provider": "State management at Fellow Founder.", "Bloc": "State management at Fellow Founder."}, "Frontend": {"ReactJS": "K-Loop internship.", "JavaScript": "Web development at K-Loop.", "HTML5 / CSS3": "Responsive frontends at K-Loop."}, "Backend": {"PHP": "Company web platforms at Revstar.", "Laravel": "Web development at Revstar.", "Python": "Revstar and RationChain.", "Node.js": "K-Loop internship.", "Flask": "Agentic Loop.", "Java": "AI Contract Generator.", "Spring Boot": "AI Contract Generator.", "REST APIs": "Fellow Founder and K-Loop."}, "Data": {"MySQL": "Revstar and Agentic Loop.", "MongoDB": "K-Loop and Agentic Loop.", "Firebase": "Fellow Founder, ShareNear and Shoplane.", "Cloud Firestore": "ShareNear."}, "AI": {"RAG systems": "K-Loop and Agentic Loop.", "LLM integration": "Agentic Loop.", "Prompt Engineering": "Part of the Revstar role.", "Hugging Face": "AI Contract Generator.", "FAISS": "Vector store in Agentic Loop."}, "Cloud and tools": {"AWS": "AWS Fundamentals certification.", "Docker": "Containers for packaging and running apps.", "Git / GitHub": "Code reviews at Fellow Founder.", "Cloudinary": "ShareNear and Shoplane."}, "Design and more": {"Figma / UI design": "Prototypes at K-Loop and Fellow Founder.", "Power BI": "Certification.", "Blockchain": "RationChain."}};
+const S = {"Mobile": {"Flutter": "Revstar, Fellow Founder and Shoplane.", "Dart": "Flutter apps.", "State Management": "Provider and Bloc at Fellow Founder.", "Provider": "State management at Fellow Founder.", "Bloc": "State management at Fellow Founder."}, "Frontend": {"ReactJS": "K-Loop internship.", "JavaScript": "Web development at K-Loop.", "HTML5 / CSS3": "Responsive frontends at K-Loop."}, "Backend": {"PHP": "Company web platforms at Revstar.", "Laravel": "Web development at Revstar.", "Python": "Revstar and RationChain.", "Node.js": "K-Loop internship.", "Flask": "Agentic Loop.", "Java": "AI Contract Generator.", "Spring Boot": "AI Contract Generator.", "REST APIs": "Fellow Founder and K-Loop."}, "Data": {"MySQL": "Revstar and Agentic Loop.", "MongoDB": "K-Loop and Agentic Loop.", "Firebase": "Fellow Founder, ShareNear and Shoplane.", "Cloud Firestore": "ShareNear."}, "AI": {"RAG systems": "K-Loop and Agentic Loop.", "LLM integration": "Agentic Loop.", "Prompt Engineering": "Part of the Revstar role.", "Hugging Face": "AI Contract Generator.", "FAISS": "Vector store in Agentic Loop."}, "Cloud and tools": {"AWS": "AWS Fundamentals certification.", "Docker": "Containers for packaging and running apps.", "Git / GitHub": "Code reviews at Fellow Founder.", "Cloudinary": "ShareNear and Shoplane."}, "Design and more": {"Figma / UI design": "Prototypes at K-Loop and Fellow Founder.", "Power BI": "Certification.", "Blockchain": "RationChain."}};
 $('#skills').innerHTML = Object.entries(S).map(([g,o]) => `<div><h3>${g}</h3>${Object.keys(o).map(k => `<button class="btn" data-k="${k}">${k}</button>`).join('')}</div>`).join('');
 const all = Object.assign({}, ...Object.values(S));
 $('#skills').onclick = e => { const b = e.target.closest('button'); if (!b) return; document.querySelectorAll('#skills button').forEach(x => x.classList.toggle('on', x === b)); $('#sinfo').textContent = all[b.dataset.k]; };
@@ -34,7 +34,15 @@ const info = {
   assemble: 'Flutter, Laravel, Python and MySQL, assembled.'
 };
 const past = []; let at = 0;
-const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const still = reduced && load('dk-fx') !== '1';
+root.classList.toggle('calm', still);
+if (reduced) {
+  const b = document.createElement('button');
+  b.className = 'btn'; b.textContent = still ? 'Play effects' : 'Stop effects';
+  b.onclick = () => { store('dk-fx', still ? '1' : '0'); location.reload(); };
+  $('.intro .acts').append(b);
+}
 function say(text) {
   const p = document.createElement('p'); $('#out').append(p); let i = 0;
   (function type() { i = still ? text.length : i + 2; p.textContent = text.slice(0, i); $('#out').scrollTop = 1e6; if (i < text.length) setTimeout(type, 12); })();

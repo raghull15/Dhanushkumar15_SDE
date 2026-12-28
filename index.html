@@ -5,21 +5,20 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Dhanush Kumar, Software Developer</title>
 <meta name="description" content="Flutter, full-stack web, AWS and RAG/LLM developer in Chennai.">
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Manrope:wght@400;600&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem('dk-theme')}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')</script>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div id="bar"></div>
-<nav><a href="#home" class="logo">Dhanush.OS</a><div><a href="#about">About</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#contact">Contact</a></div></nav>
+<nav aria-label="Main"><a href="#home" class="logo">Dhanush Kumar</a><div class="links"><a href="#about">About</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#contact">Contact</a></div><div class="tools"><button id="openNotes">Notes</button><button id="theme"></button><time id="clock"></time></div></nav>
 <main>
 <header id="home" class="hero">
- <div class="rv left">
+ <div class="intro">
   <h1>Dhanush Kumar</h1>
   <p class="type"><span id="typed">Software Developer</span></p>
   <p>I build Flutter apps, full-stack web products, AWS-backend systems and RAG/LLM workflows from Chennai.</p>
   <p class="acts"><a class="btn pri" href="#projects">View projects</a><a class="btn" id="resume" target="_blank" rel="noopener" href="https://drive.google.com/file/d/1Hc1LTTLwi79trcP78PfbP44OAIZu2YHe/view">Open resume</a></p>
  </div>
- <figure class="photo rv right" id="photo"><div><span>DK</span><img src="d.jpg" alt="Dhanush Kumar" onerror="this.remove()"></div></figure>
+ <figure class="photo" id="photo"><figcaption>Chennai, India</figcaption><div><span>DK</span><img src="d.jpg" alt="Dhanush Kumar" onerror="this.remove()"></div></figure>
 </header>
 <section id="about"><h2 class="rv">About</h2>
  <p class="lead rv">MCA graduate who takes rough product ideas from Figma to production, with code that is readable, testable and easy to hand over.</p>
@@ -42,6 +41,12 @@
  </form>
 </section>
 </main>
+<footer>Dhanush Kumar, software developer in Chennai. <a href="#home">Back to top</a></footer>
+<dialog id="notes" aria-label="Notes">
+<header><strong>Notes</strong><button id="back">All notes</button><button id="new">New note</button><button id="del">Delete</button><button id="close">Close</button></header>
+<aside><input id="search" type="search" placeholder="Search" aria-label="Search notes"><ul id="list"></ul></aside>
+<div class="pane"><p id="empty">No note selected. Choose one or create a new note.</p><textarea id="body" aria-label="Note text" placeholder="The first line becomes the title"></textarea><small id="saved">Saved only in this browser</small></div>
+</dialog>
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4.4.1/dist/email.min.js"></script>
 <script src="config.js"></script>
 <script src="script.js"></script>

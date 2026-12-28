@@ -11,7 +11,7 @@ const P = [
 ];
 const need = ['Getting donated resources to the shelters that need them.', 'Letting a business build a chatbot on its own documents.', 'Drafting customised legal contracts.', 'Making ration distribution records tamper-resistant.', 'Selling and managing products from a mobile app.'];
 $('#plist').innerHTML = P.map(([n,d,t,f,u], i) => `<article class="project"><h3>${n}</h3><div><p class="big">${need[i]}</p><p>${d}</p><ul>${f.map(x => `<li>${x}</li>`).join('')}</ul><p class="tech">${t.join(', ')}</p>${u ? `<a class="btn" href="${u}" target="_blank" rel="noopener">Live demo</a>` : ''}</div></article>`).join('');
-const S = { 'Mobile engineering': { Flutter:'UI toolkit for cross-platform apps. Used at Revstar, Fellow Founder and in Shoplane.', Dart:'The language behind Flutter apps.' }, 'Backend engineering': { PHP:'Server-side language used for company web platforms at Revstar.', Laravel:'PHP framework used for web development at Revstar.' }, Programming: { Python:'Used at Revstar and in the RationChain blockchain.', JavaScript:'Used for web development at K-Loop.' }, Database: { MySQL:'Relational database used at Revstar and in Agentic Loop.' }, 'AI and development': { 'Prompt Engineering':'Writing and refining instructions for language models.' } };
+const S = {"Mobile": {"Flutter": "Revstar, Fellow Founder and Shoplane.", "Dart": "Flutter apps.", "Provider": "State management at Fellow Founder.", "Bloc": "State management at Fellow Founder."}, "Frontend": {"ReactJS": "K-Loop internship.", "JavaScript": "Web development at K-Loop.", "HTML5 / CSS3": "Responsive frontends at K-Loop."}, "Backend": {"PHP": "Company web platforms at Revstar.", "Laravel": "Web development at Revstar.", "Python": "Revstar and RationChain.", "Node.js": "K-Loop internship.", "Flask": "Agentic Loop.", "Java": "AI Contract Generator.", "Spring Boot": "AI Contract Generator.", "REST APIs": "Fellow Founder and K-Loop."}, "Data": {"MySQL": "Revstar and Agentic Loop.", "MongoDB": "K-Loop and Agentic Loop.", "Firebase": "Fellow Founder, ShareNear and Shoplane.", "Cloud Firestore": "ShareNear."}, "AI": {"RAG systems": "K-Loop and Agentic Loop.", "LLM integration": "Agentic Loop.", "Prompt Engineering": "Part of the Revstar role.", "Hugging Face": "AI Contract Generator.", "FAISS": "Vector store in Agentic Loop."}, "Cloud and tools": {"AWS": "AWS Fundamentals certification.", "Docker": "Containers for packaging and running apps.", "Git / GitHub": "Code reviews at Fellow Founder.", "Cloudinary": "ShareNear and Shoplane."}, "Design and more": {"Figma / UI design": "Prototypes at K-Loop and Fellow Founder.", "Power BI": "Certification.", "Blockchain": "RationChain."}};
 $('#skills').innerHTML = Object.entries(S).map(([g,o]) => `<div><h3>${g}</h3>${Object.keys(o).map(k => `<button class="btn" data-k="${k}">${k}</button>`).join('')}</div>`).join('');
 const all = Object.assign({}, ...Object.values(S));
 $('#skills').onclick = e => { const b = e.target.closest('button'); if (!b) return; document.querySelectorAll('#skills button').forEach(x => x.classList.toggle('on', x === b)); $('#sinfo').textContent = all[b.dataset.k]; };
@@ -29,7 +29,7 @@ const info = {
   experience: 'Software Developer, Revstar Solution Pvt Ltd (September 2026 – Present). Earlier: K-Loop.in and Fellow Founder internships.',
   projects: P.map(p => p[0]).join(', '),
   skills: Object.keys(all).join(', '),
-  contact: 'dhanushkumarr1508@gmail.com | github.com/raghull15',
+  contact: 'dhanushkumarr1508@gmail.com | github.com/raghull15 | linkedin.com/in/dhanush-kumar-427a0526a',
   blueprint: 'Quantum message: every great system begins with one clear blueprint.',
   assemble: 'Flutter, Laravel, Python and MySQL, assembled.'
 };
@@ -43,7 +43,9 @@ $('#cli').onsubmit = e => {
   e.preventDefault(); const c = $('#cmd').value.trim().toLowerCase(); $('#cmd').value = ''; if (!c) return;
   past.push(c); at = past.length;
   if (c === 'clear') { $('#out').textContent = ''; return; }
-  say('> ' + c + '\n' + (Object.hasOwn(info, c) ? info[c] : 'Unknown command. Type help.'));
+  const greet = /^(hi+|hello+|hey+|yo|hai|vanakkam|good (morning|afternoon|evening|night))\b/.test(c);
+  const royal = ['Hmph. You dare greet the architect? Very well. You may enter.', 'Silence... and now, speak. The architect grants you an audience.', 'Greetings, mortal. My systems noticed you long before you typed.', 'Welcome to my domain. Choose your next command wisely. Try: projects.'];
+  say('> ' + c + '\n' + (greet ? royal[past.length % royal.length] : Object.hasOwn(info, c) ? info[c] : 'Such a command does not exist in my domain. Type help.'));
 };
 $('#cmd').onkeydown = e => { if (e.key !== 'ArrowUp' && e.key !== 'ArrowDown') return; e.preventDefault(); at = Math.max(0, Math.min(past.length, at + (e.key === 'ArrowUp' ? -1 : 1))); e.target.value = past[at] || ''; };
 say('Welcome to the command center. This is a portfolio simulation. Type help.');
@@ -130,29 +132,18 @@ if (portrait) {
     frameEl.style.setProperty('--rx', (.5 - (e.clientY - r.top) / r.height) * 10 + 'deg');
   });
   portrait.addEventListener('pointerleave', calm);
-  const img = frameEl.querySelector('img'), disp = $('#water feDisplacementMap');
-  let splash = 0;
-  portrait.addEventListener('click', e => {
+  portrait.addEventListener('click', () => {
     if (still) return;
-    const r = frameEl.getBoundingClientRect(), x = e.detail ? e.clientX - r.left : r.width / 2, y = e.detail ? e.clientY - r.top : r.height / 2;
-    for (let i = 0; i < 26; i++) {
-      const d = document.createElement('b'), a = Math.random() * 6.28, far = 30 + Math.random() * 100;
-      d.className = 'drop'; d.style.cssText = `left:${x}px;top:${y}px;--x:${Math.cos(a) * far}px;--y:${Math.sin(a) * far}px;--s:${4 + Math.random() * 9}px`;
-      frameEl.append(d); setTimeout(() => d.remove(), 900);
+    for (let i = 0; i < 18; i++) {
+      const s = document.createElement('em'), a = i / 18 * 6.283, cos = Math.cos(a), sin = Math.sin(a);
+      s.className = 'puff';
+      s.style.cssText = `left:${50 + cos * 52}%;top:${50 + sin * 52}%;--x:${cos * 45}px;--y:${sin * 45 - 25}px;animation-delay:${Math.random() * .25}s`;
+      portrait.append(s); setTimeout(() => s.remove(), 2200);
     }
-    cancelAnimationFrame(splash); img.style.filter = 'url(#water)';
-    const t0 = performance.now();
-    (function ripple(t) {
-      const p = Math.max(0, Math.min(1, (t - t0) / 1100));
-      disp.setAttribute('scale', 45 * (1 - p) * Math.abs(Math.cos(p * 9)));
-      if (p < 1) splash = requestAnimationFrame(ripple); else img.style.filter = '';
-    })(t0);
   });
   new IntersectionObserver(([e]) => portrait.classList.toggle('paused', !e.isIntersecting)).observe(portrait);
 }
 
-const LINKEDIN = ''; // paste your LinkedIn profile URL between the quotes
-if (LINKEDIN) { $('#linkedin').href = LINKEDIN; $('#linkedin').hidden = false; }
 matchMedia('(min-width: 700px)').addEventListener('change', e => { if (e.matches) menu.close(); });
 const spy = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) document.querySelectorAll('.links a').forEach(a => a.classList.toggle('on', a.hash === '#' + e.target.id)); }), { rootMargin: '-40% 0px -55%' });
 document.querySelectorAll('main > *').forEach(s => spy.observe(s));
@@ -175,3 +166,8 @@ function conjure(el, letters) {
 conjure($('#home h1'), true); conjure($('.title'), true); conjure($('.quote'), false);
 const reveal = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { conjure(e.target, true); reveal.unobserve(e.target); } }), { threshold: 1 });
 document.querySelectorAll('section h2').forEach(x => reveal.observe(x));
+
+document.querySelectorAll('.intro > p:not(.title):not(.quote), section h3, section p:not(#out p), section li, summary, .icons, #req, .term').forEach((x, i) => {
+  if (x.closest('#out')) return;
+  x.classList.add('rv', 'slide'); x.style.transitionDelay = (i % 4) * 80 + 'ms'; io.observe(x);
+});

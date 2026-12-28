@@ -100,3 +100,39 @@ $('#req').addEventListener('submit', async e => {
   } catch (err) { console.error(err); t.textContent = 'Message not sent. Please email me directly.'; }
   b.disabled = false;
 });
+
+
+const menu = $('#menu'), burger = $('#burger');
+burger.onclick = () => { menu.showModal(); burger.setAttribute('aria-expanded', 'true'); };
+$('#shut').onclick = () => menu.close();
+menu.addEventListener('close', () => burger.setAttribute('aria-expanded', 'false'));
+menu.addEventListener('click', e => {
+  if (e.target === menu) return menu.close(); // backdrop
+  const a = e.target.closest('a'); if (!a) return;
+  e.preventDefault(); menu.close();
+  const t = $(a.hash);
+  requestAnimationFrame(() => {
+    t.scrollIntoView(); history.replaceState(null, '', a.hash);
+    t.tabIndex = -1; t.focus({ preventScroll: true });
+    t.classList.remove('arrive'); void t.offsetWidth; t.classList.add('arrive');
+  });
+});
+
+const portrait = $('.portrait');
+if (portrait) {
+  const frameEl = portrait.querySelector('.frame');
+  const calm = () => { portrait.classList.remove('active'); frameEl.style.removeProperty('--rx'); frameEl.style.removeProperty('--ry'); };
+  portrait.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse' || still) return;
+    const r = portrait.getBoundingClientRect();
+    portrait.classList.add('active');
+    frameEl.style.setProperty('--ry', ((e.clientX - r.left) / r.width - .5) * 10 + 'deg');
+    frameEl.style.setProperty('--rx', (.5 - (e.clientY - r.top) / r.height) * 10 + 'deg');
+  });
+  portrait.addEventListener('pointerleave', calm);
+  portrait.addEventListener('click', () => {
+    portrait.classList.remove('pulse'); void portrait.offsetWidth; portrait.classList.add('pulse', 'active');
+    setTimeout(() => { portrait.classList.remove('pulse'); if (!portrait.matches(':hover')) calm(); }, 900);
+  });
+  new IntersectionObserver(([e]) => portrait.classList.toggle('paused', !e.isIntersecting)).observe(portrait);
+}

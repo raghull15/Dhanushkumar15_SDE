@@ -13,39 +13,56 @@ const X = [
  ['Software Developer Intern, K-Loop.in', 'Dec 2025 to May 2026, Chennai', 'Full-stack web apps with responsive frontends and backend APIs. High-fidelity prototypes and reusable UI components. Sprint planning and code reviews in an Agile team.', ['React','Node.js','MongoDB','RAG']],
  ['Flutter Developer Intern, Fellow Founder', 'Mar 2025 to Aug 2025, Chennai', 'Cross-platform mobile apps for multiple client projects. Provider and Bloc state management, REST API integration, performance optimisation, Git code reviews.', ['Flutter','Dart','Firebase','Figma']]
 ];
-$('#plist').innerHTML = P.map(([n,d,t,f,u], i) => `<article class="card rv ${i % 2 ? 'right' : 'left'}"><h3>${n}</h3><p>${d}</p>${chips(t)}<details><summary>Features</summary><ul>${f.map(x => `<li>${x}</li>`).join('')}</ul></details>${u ? `<p class="acts"><a class="btn pri" href="${u}" target="_blank" rel="noopener">Open live demo</a></p>` : ''}</article>`).join('');
-$('#slist').innerHTML = Object.entries(S).map(([g,a]) => `<div class="card rv"><h3>${g}</h3>${chips(a)}</div>`).join('');
-$('#xlist').innerHTML = X.map(([r,w,d,k]) => `<article class="card rv left"><h3>${r}</h3><p><b>${w}</b></p><p>${d}</p>${chips(k)}</article>`).join('');
-$('#certs').innerHTML = ['Generative AI','Flutter Development','ReactJS Development','AWS Fundamentals','Python Programming','UI/UX Design','Power BI'].map(c => `<i>${c}</i>`).join('');
-
-// slide in when entering, out when leaving
-const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('in', e.isIntersecting)), { threshold: .08 });
+$('#plist').innerHTML = P.map(([n,d,t,f,u]) => `<article class="row rv"><h3>${n}</h3><div><p class="big">${d}</p><ul>${f.map(x => `<li>${x}</li>`).join('')}</ul><p class="tech">${t.join(', ')}</p>${u ? `<a href="${u}" target="_blank" rel="noopener">Visit live site</a>` : ''}</div></article>`).join('');
+$('#slist').innerHTML = Object.entries(S).map(([g,a]) => `<div class="row rv"><h3>${g}</h3><p>${a.join(', ')}</p></div>`).join('');
+$('#xlist').innerHTML = X.map(([r,w,d,k]) => `<article class="row rv"><p class="tech">${w}</p><div><h3>${r}</h3><p>${d}</p><p class="tech">${k.join(', ')}</p></div></article>`).join('');
+$('#certs').textContent = 'Certifications: Generative AI, Flutter Development, ReactJS Development, AWS Fundamentals, Python Programming, UI/UX Design, Power BI.';
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }));
 document.querySelectorAll('.rv').forEach(el => io.observe(el));
 
-addEventListener('scroll', () => {
-  const max = document.documentElement.scrollHeight - innerHeight;
-  $('#bar').style.transform = `scaleX(${scrollY / max})`;
-  let cur = '';
-  document.querySelectorAll('section').forEach(s => { if (s.getBoundingClientRect().top < innerHeight / 2) cur = s.id; });
-  document.querySelectorAll('nav div a').forEach(a => a.classList.toggle('on', a.hash === '#' + cur));
-}, { passive: true });
+const load = k => { try { return localStorage.getItem(k); } catch { return null; } };
+const store = (k, v) => { try { localStorage.setItem(k, v); return true; } catch { return false; } };
 
-const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-if (!still) {
-  const roles = ['Software Developer','Flutter Developer','Full-stack Developer','RAG and LLM Builder'];
-  let r = 0, i = 0, dir = 1;
-  (function type() {
-    $('#typed').textContent = roles[r].slice(0, i += dir);
-    let wait = dir > 0 ? 80 : 40;
-    if (i === roles[r].length) { dir = -1; wait = 1600; }
-    else if (i === 0) { dir = 1; r = (r + 1) % roles.length; }
-    setTimeout(type, wait);
-  })();
-  const box = $('#photo div');
-  box.addEventListener('pointermove', e => { const b = box.getBoundingClientRect(); box.style.transform = `perspective(800px) rotateY(${((e.clientX-b.left)/b.width-.5)*10}deg) rotateX(${(.5-(e.clientY-b.top)/b.height)*10}deg)`; });
-  box.addEventListener('pointerleave', () => box.style.transform = '');
+const root = document.documentElement;
+const label = () => $('#theme').textContent = root.dataset.theme === 'dark' ? 'Light' : 'Dark';
+$('#theme').onclick = () => { root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark'; store('dk-theme', root.dataset.theme); label(); };
+label();
+
+function clock() {
+  const d = new Date(), day = d.toLocaleDateString([], { weekday:'short', day:'numeric', month:'short' });
+  $('#clock').innerHTML = `<span>${day} </span>${d.toLocaleTimeString([], { hour:'numeric', minute:'2-digit' })}`;
 }
+clock(); setInterval(clock, 1000);
 
+let notes = [], id = null;
+try { notes = JSON.parse(load('dk-notes')) || []; } catch {}
+const dlg = $('#notes'), body = $('#body');
+const save = () => $('#saved').textContent = store('dk-notes', JSON.stringify(notes)) ? 'Saved only in this browser' : 'Could not save in this browser';
+function list() {
+  const q = $('#search').value.toLowerCase(), ul = $('#list');
+  ul.textContent = '';
+  notes.filter(n => n.text.toLowerCase().includes(q)).sort((a,b) => b.at - a.at).forEach(n => {
+    const li = document.createElement('li'), b = document.createElement('button'), s = document.createElement('small');
+    b.textContent = n.text.split('\n')[0].trim() || 'New note';
+    s.textContent = new Date(n.at).toLocaleString([], { dateStyle:'medium', timeStyle:'short' });
+    b.append(s); b.className = n.id === id ? 'on' : '';
+    b.onclick = () => open(n.id);
+    li.append(b); ul.append(li);
+  });
+  if (!ul.children.length) ul.innerHTML = `<li class="none">${q ? 'No matching notes' : 'No notes yet'}</li>`;
+}
+function open(next) {
+  id = next; const n = notes.find(x => x.id === id);
+  body.hidden = !n; $('#empty').hidden = !!n; $('#del').hidden = !n;
+  body.value = n ? n.text : ''; dlg.classList.toggle('editing', !!n); list();
+}
+$('#openNotes').onclick = () => { open(null); dlg.showModal(); };
+$('#close').onclick = () => dlg.close();
+$('#back').onclick = () => open(null);
+$('#new').onclick = () => { const n = { id: Date.now(), text: '', at: Date.now() }; notes.push(n); $('#search').value = ''; save(); open(n.id); body.focus(); };
+$('#del').onclick = () => { if (!confirm('Delete this note?')) return; notes = notes.filter(n => n.id !== id); save(); open(null); };
+body.oninput = () => { const n = notes.find(x => x.id === id); n.text = body.value; n.at = Date.now(); save(); list(); };
+$('#search').oninput = list;
 $('#req').addEventListener('submit', async e => {
   e.preventDefault();
   const f = e.target, t = $('#toast'), b = f.querySelector('button'), c = window.ENV || {};

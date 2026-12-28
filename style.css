@@ -112,7 +112,6 @@ header figure{display:grid;grid-template-columns:minmax(0,1fr);justify-items:cen
 .portrait.active .wave{border-width:2px}
 .portrait.pulse{animation:impact .35s}
 .portrait.pulse .smoke{animation:burst .9s ease-out}
-.portrait.pulse::after{content:"";position:absolute;inset:8%;border:3px solid #36b879;border-radius:50%;pointer-events:none;animation:ring .9s ease-out forwards}
 @keyframes impact{25%{translate:-3px 1px}50%{translate:3px -1px}75%{translate:-2px 0}}
 @keyframes burst{50%{transform:scale(1.25)}}
 @keyframes ring{to{transform:scale(1.45);opacity:0}}
@@ -130,3 +129,27 @@ header::after{height:45px}
 section{padding-block:2.5rem}
 }
 @media(prefers-reduced-motion:reduce){#menu,.portrait,.portrait *,.portrait::after{animation:none!important}.wave{display:none}}
+
+/* full width, text links on tablet and up, menu on phones */
+main{max-width:none;padding:0}
+header,section{padding-inline:clamp(1.2rem,6vw,7rem)}
+nav{padding-inline:clamp(1.2rem,6vw,7rem)}
+section p,section li{max-width:75ch}
+nav .links{display:flex;gap:clamp(.9rem,2.5vw,2rem)}
+nav .links a.on{border-bottom:2px solid #36b879}
+#burger{display:none}
+@media(max-width:699px){nav .links{display:none}#burger{display:block}}
+.drop{position:absolute;width:var(--s);height:var(--s);margin:calc(var(--s)/-2);border-radius:50% 50% 50% 10%;background:radial-gradient(circle at 35% 35%,#fff,#9fe8ccaa 45%,#36b87944);pointer-events:none;animation:drop .85s cubic-bezier(.2,.7,.5,1) forwards}
+@keyframes drop{60%{translate:var(--x) var(--y)}100%{translate:var(--x) calc(var(--y) + 40px);opacity:0;scale:.3}}
+#contact{text-align:center}
+#contact p{margin-inline:auto}
+.icons{display:flex;justify-content:center;gap:1.2rem;margin-bottom:1rem}
+.icon{display:grid;place-items:center;width:56px;height:56px;border:1px solid var(--line);transition:.25s}
+.icon[hidden]{display:none}
+.icon:hover{background:#0b3d2e;color:#e7ece9;translate:0 -3px}
+.icon svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#req{margin-inline:auto;text-align:left}
+#req .btn{justify-self:center}
+.word{display:inline-block;white-space:nowrap}
+.dust{display:inline-block;animation:gather 1.1s var(--d) cubic-bezier(.2,.7,.2,1) both}
+@keyframes gather{0%{opacity:0;filter:blur(12px);translate:var(--x) var(--y);scale:1.6;text-shadow:0 0 18px #36b879}60%{opacity:.85;text-shadow:0 0 14px #36b879}100%{opacity:1;filter:blur(0);translate:0 0;scale:1}}

@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Latveria: Dhanush, Software Developer</title>
+    <title>My Folio: Dhanush, Software Developer</title>
     <meta
       name="description"
       content="Flutter, full-stack web, AWS and RAG/LLM developer in Chennai."
@@ -26,7 +26,7 @@
       <div class="links">
         <a href="#about">About</a><a href="#experience">Experience</a
         ><a href="#projects">Projects</a><a href="#arsenal">Skills</a
-        ><a href="#contact">Contact</a>
+        ><a href="#command">Terminal</a><a href="#contact">Contact</a>
       </div>
       <button
         id="burger"
@@ -75,7 +75,8 @@
           <h1>Dhanush</h1>
           <p class="title">The architect of digital systems</p>
           <p class="quote">
-            “I don’t just write code. I engineer systems that work in the real world.”
+            “I don’t just write code. I engineer systems that work in the real
+            world.”
           </p>
           <p>
             Software developer. Building digital experiences, engineering the
@@ -292,7 +293,7 @@
           </article>
           <article>
             <h3>Generative AI</h3>
-            <p class="issuer">Google Cloud</p>
+            <p class="issuer"></p>
             <p>
               How generative models and language models are used to build
               applications, linked to my RAG and LLM projects.
@@ -300,27 +301,27 @@
           </article>
           <article>
             <h3>Flutter Development</h3>
-            <p class="issuer">Fellow Founder</p>
+            <p class="issuer"></p>
             <p>Building cross-platform mobile apps with Flutter and Dart.</p>
           </article>
           <article>
             <h3>ReactJS Development</h3>
-            <p class="issuer">Cambtech</p>
+            <p class="issuer"></p>
             <p>Building component-based web interfaces with React.</p>
           </article>
           <article>
             <h3>Python Programming</h3>
-            <p class="issuer">IIT Bombay</p>
+            <p class="issuer"></p>
             <p>Python language fundamentals and programming practice.</p>
           </article>
           <article>
             <h3>UI/UX Design</h3>
-            <p class="issuer">Udemy</p>
+            <p class="issuer"></p>
             <p>Designing clear, usable interfaces and prototypes.</p>
           </article>
           <article>
             <h3>Power BI</h3>
-            <p class="issuer">Novitech</p>
+            <p class="issuer"></p>
             <p>Turning data into reports and dashboards.</p>
           </article>
         </div>
@@ -378,8 +379,19 @@
       </section>
       <section id="command">
         <h2>The command center</h2>
+        <p>
+          <button type="button" class="btn" id="expand">
+            Open full screen
+          </button>
+        </p>
         <div class="term">
           <div id="out" role="log"></div>
+          <ul
+            id="suggest"
+            role="listbox"
+            aria-label="Command suggestions"
+            hidden
+          ></ul>
           <form id="cli">
             <label for="cmd">&gt;</label
             ><input
@@ -389,6 +401,26 @@
               placeholder="help"
             />
           </form>
+          <div class="try">
+            <p>TRY THESE COMMANDS</p>
+            <div>
+              <button type="button" data-run="about">about</button
+              ><button type="button" data-run="projects">projects</button
+              ><button type="button" data-run="skills">skills</button
+              ><button type="button" data-run="contact">contact</button
+              ><button type="button" data-run="matrix" class="fxcmd">
+                matrix</button
+              ><button type="button" data-run="doom" class="fxcmd">doom</button
+              ><button type="button" data-run="snap" class="fxcmd">snap</button
+              ><button type="button" data-run="hack" class="fxcmd">hack</button
+              ><button type="button" data-run="reboot" class="fxcmd">
+                reboot</button
+              ><button type="button" data-run="whoami" class="fxcmd">
+                whoami
+              </button>
+            </div>
+            <p>Type help to explore all commands.</p>
+          </div>
         </div>
       </section>
       <section id="contact">
@@ -464,6 +496,15 @@
         </form>
       </section>
     </main>
+    <div
+      id="console"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Command center"
+      hidden
+    >
+      <button type="button" id="leave">EXIT</button>
+    </div>
     <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4.4.1/dist/email.min.js"></script>
     <script src="config.js"></script>
     <script src="script.js"></script>

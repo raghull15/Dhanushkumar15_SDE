@@ -1032,3 +1032,199 @@ html.calm .rv {
     transform: translateX(14px) skewX(4deg);
   }
 }
+html.locked {
+  overflow: hidden;
+}
+#console {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100dvh;
+  z-index: 2500;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  padding: max(0.6rem, env(safe-area-inset-top)) 2vw
+    max(0.6rem, env(safe-area-inset-bottom));
+  background: #050706;
+  color: #c4cbc8;
+  opacity: 0;
+  scale: 0.98;
+  transition:
+    opacity 0.3s,
+    scale 0.3s;
+}
+#console.open {
+  opacity: 1;
+  scale: 1;
+}
+#leave {
+  align-self: flex-end;
+  flex: none;
+  min-width: 84px;
+  min-height: 44px;
+  background: transparent;
+  color: #e7ece9;
+  border: 1px solid #a3333b;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+}
+#leave:hover {
+  background: #3a1013;
+}
+#console .term {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  max-width: 1600px;
+  display: flex;
+  flex-direction: column;
+  border-color: #c4cbc833;
+  border-top: 2px solid #a3333b;
+}
+#console #out {
+  flex: 1;
+  height: auto;
+  min-height: 0;
+  font-size: clamp(1rem, 1.5vw, 1.2rem);
+  color: #9fcfb4;
+  overscroll-behavior: contain;
+}
+#console #cmd {
+  min-height: 54px;
+  font-size: 1.2rem;
+}
+#suggest {
+  list-style: none;
+  margin: 0;
+  padding: 0.3rem 1rem;
+  max-height: 30%;
+  overflow: auto;
+  border-top: 1px solid #c4cbc833;
+}
+#suggest li {
+  margin: 0;
+  padding: 0.4rem 0.6rem;
+  cursor: pointer;
+}
+#suggest li[aria-selected="true"],
+#suggest li:hover {
+  background: #0b3d2e;
+  color: #fff;
+}
+.try {
+  padding: 0.6rem 1rem;
+  border-top: 1px solid #c4cbc833;
+  font-size: 0.8rem;
+}
+.try div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-block: 0.4rem;
+}
+.try button {
+  min-height: 36px;
+  padding: 0 0.8rem;
+  background: transparent;
+  color: #9fcfb4;
+  border: 1px solid #36b87966;
+  font-family: ui-monospace, monospace;
+  cursor: pointer;
+}
+.try button.fxcmd {
+  color: #e59a9f;
+  border-color: #a3333b;
+}
+@media (max-width: 699px) {
+  .try div {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+  }
+  .try button {
+    flex: none;
+    min-height: 44px;
+  }
+}
+@media (max-height: 500px) {
+  .try p {
+    display: none;
+  }
+}
+header {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0;
+  padding-block: 2rem 4rem;
+  isolation: isolate;
+}
+header .intro {
+  position: relative;
+  z-index: 2;
+  text-shadow: 0 1px 12px var(--bg);
+}
+header figure {
+  z-index: 1;
+  margin: 0 0 0 -10%;
+  width: 110%;
+  padding: 0;
+}
+header figure::before {
+  content: "";
+  position: absolute;
+  inset: -5% 0;
+  z-index: -1;
+  background: radial-gradient(ellipse closest-side at 55% 45%, #36b87955, #0b3d2e66 50%, transparent);
+  pointer-events: none;
+}
+header .portrait {
+  max-width: 640px;
+}
+header .portrait .frame,
+header .portrait.active .frame,
+header .portrait:focus-visible .frame {
+  border: 0;
+  box-shadow: none;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 30%, #000 74%, transparent), linear-gradient(to bottom, transparent, #000 12%, #000 66%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent, #000 30%, #000 74%, transparent), linear-gradient(to bottom, transparent, #000 12%, #000 66%, transparent);
+  mask-composite: intersect;
+}
+header #bulb {
+  position: absolute;
+  right: clamp(0.5rem, 2vw, 2rem);
+  top: 0;
+  z-index: 3;
+}
+@media (max-width: 760px) {
+  header {
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: 1.5rem 3rem;
+  }
+  header figure {
+    margin: -0.5rem 0 0;
+    width: 100%;
+    padding: 0;
+  }
+  header .portrait {
+    max-width: min(480px, 100%);
+  }
+  header figure #emblem {
+    right: 0;
+  }
+}
+header .portrait .frame,
+header .portrait.active .frame,
+header .portrait:focus-visible .frame {
+  -webkit-mask-image: linear-gradient(to right, transparent, #0003 12%, #000 40%, #000 60%, #0003 88%, transparent), linear-gradient(to bottom, transparent, #0007 8%, #000 22%, #000 55%, #0004 85%, transparent);
+  mask-image: linear-gradient(to right, transparent, #0003 12%, #000 40%, #000 60%, #0003 88%, transparent), linear-gradient(to bottom, transparent, #0007 8%, #000 22%, #000 55%, #0004 85%, transparent);
+}
+header .portrait .frame img {
+  filter: brightness(0.86) saturate(0.92);
+}
+@media (min-width: 761px) {
+  header .portrait {
+    max-width: min(600px, 78vh);
+  }
+}

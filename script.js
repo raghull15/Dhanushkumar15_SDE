@@ -21,7 +21,7 @@ bulb.setAttribute('aria-pressed', root.dataset.lit === '1');
 bulb.onclick = () => { const on = root.dataset.lit !== '1'; root.dataset.lit = on ? '1' : '0'; store('dk-lit', root.dataset.lit); bulb.setAttribute('aria-pressed', on); bulb.classList.remove('pull'); void bulb.offsetWidth; bulb.classList.add('pull'); };
 
 let taps = 0;
-$('#emblem').onclick = () => { if (++taps === 5) { document.body.classList.add('secret'); $('.status').textContent = 'Secret unlocked: the architect sees you'; } };
+$('#emblem').onclick = () => { if (++taps === 5) { document.body.classList.add('secret'); $('.title').textContent = 'Secret unlocked'; } };
 
 const info = {
   help: 'Commands: about, experience, projects, skills, contact, clear',
@@ -30,7 +30,7 @@ const info = {
   projects: P.map(p => p[0]).join(', '),
   skills: Object.keys(all).join(', '),
   contact: 'dhanushkumarr1508@gmail.com | github.com/raghull15',
-  doom: 'Quantum message: every great system begins with one clear blueprint.',
+  blueprint: 'Quantum message: every great system begins with one clear blueprint.',
   assemble: 'Flutter, Laravel, Python and MySQL, assembled.'
 };
 const past = []; let at = 0;
@@ -130,9 +130,48 @@ if (portrait) {
     frameEl.style.setProperty('--rx', (.5 - (e.clientY - r.top) / r.height) * 10 + 'deg');
   });
   portrait.addEventListener('pointerleave', calm);
-  portrait.addEventListener('click', () => {
-    portrait.classList.remove('pulse'); void portrait.offsetWidth; portrait.classList.add('pulse', 'active');
-    setTimeout(() => { portrait.classList.remove('pulse'); if (!portrait.matches(':hover')) calm(); }, 900);
+  const img = frameEl.querySelector('img'), disp = $('#water feDisplacementMap');
+  let splash = 0;
+  portrait.addEventListener('click', e => {
+    if (still) return;
+    const r = frameEl.getBoundingClientRect(), x = e.detail ? e.clientX - r.left : r.width / 2, y = e.detail ? e.clientY - r.top : r.height / 2;
+    for (let i = 0; i < 26; i++) {
+      const d = document.createElement('b'), a = Math.random() * 6.28, far = 30 + Math.random() * 100;
+      d.className = 'drop'; d.style.cssText = `left:${x}px;top:${y}px;--x:${Math.cos(a) * far}px;--y:${Math.sin(a) * far}px;--s:${4 + Math.random() * 9}px`;
+      frameEl.append(d); setTimeout(() => d.remove(), 900);
+    }
+    cancelAnimationFrame(splash); img.style.filter = 'url(#water)';
+    const t0 = performance.now();
+    (function ripple(t) {
+      const p = Math.max(0, Math.min(1, (t - t0) / 1100));
+      disp.setAttribute('scale', 45 * (1 - p) * Math.abs(Math.cos(p * 9)));
+      if (p < 1) splash = requestAnimationFrame(ripple); else img.style.filter = '';
+    })(t0);
   });
   new IntersectionObserver(([e]) => portrait.classList.toggle('paused', !e.isIntersecting)).observe(portrait);
 }
+
+const LINKEDIN = ''; // paste your LinkedIn profile URL between the quotes
+if (LINKEDIN) { $('#linkedin').href = LINKEDIN; $('#linkedin').hidden = false; }
+matchMedia('(min-width: 700px)').addEventListener('change', e => { if (e.matches) menu.close(); });
+const spy = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) document.querySelectorAll('.links a').forEach(a => a.classList.toggle('on', a.hash === '#' + e.target.id)); }), { rootMargin: '-40% 0px -55%' });
+document.querySelectorAll('main > *').forEach(s => spy.observe(s));
+
+// text gathers out of smoke
+function conjure(el, letters) {
+  if (still) return;
+  const text = el.textContent; let n = 0;
+  el.setAttribute('aria-label', text); el.textContent = '';
+  text.split(' ').forEach((word, w) => {
+    const box = document.createElement('span'); box.className = 'word'; box.ariaHidden = 'true';
+    (letters ? [...word] : [word]).forEach(ch => {
+      const s = document.createElement('span'); s.className = 'dust'; s.textContent = ch;
+      s.style.cssText = `--x:${Math.random() * 60 - 10}px;--y:${Math.random() * -50 + 10}px;--d:${n++ * (letters ? 45 : 35)}ms`;
+      box.append(s);
+    });
+    if (w) el.append(' '); el.append(box);
+  });
+}
+conjure($('#home h1'), true); conjure($('.title'), true); conjure($('.quote'), false);
+const reveal = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { conjure(e.target, true); reveal.unobserve(e.target); } }), { threshold: 1 });
+document.querySelectorAll('section h2').forEach(x => reveal.observe(x));

@@ -700,3 +700,213 @@ document
     x.style.transitionDelay = (i % 4) * 80 + "ms";
     io.observe(x);
   });
+
+const list = (selector) =>
+  [...document.querySelectorAll(selector)]
+    .map((el) => "- " + el.textContent.replace(/\s+/g, " ").trim())
+    .join("\n");
+Object.assign(info, {
+  certifications: list("#certifications h3"),
+  journey: list("#journey li"),
+  education: "MCA (Master of Computer Applications)",
+  resume:
+    "https://drive.google.com/file/d/1Hc1LTTLwi79trcP78PfbP44OAIZu2YHe/view",
+  github: "https://github.com/raghull15",
+  linkedin: "https://www.linkedin.com/in/dhanush-kumar-427a0526a/",
+  help: "Commands: about, experience, projects, skills, certifications, journey, education, resume, github, linkedin, contact, clear\nEffects: matrix, doom, snap, hack, sudo, reboot, whoami (Esc exits)",
+});
+
+const layer = document.createElement("div");
+layer.id = "fx";
+layer.hidden = true;
+layer.setAttribute("role", "dialog");
+layer.setAttribute("aria-label", "Terminal effect");
+layer.innerHTML =
+  '<canvas></canvas><pre aria-live="polite"></pre><button type="button">Exit (Esc)</button>';
+document.body.append(layer);
+const screen = layer.querySelector("canvas");
+const pen = screen.getContext("2d");
+const log = layer.querySelector("pre");
+let timers = [];
+let loop = 0;
+let zoom = null;
+let busy = false;
+
+const later = (fn, ms) => timers.push(setTimeout(fn, ms));
+
+function stopEffect() {
+  if (!busy) return;
+  busy = false;
+  timers.forEach(clearTimeout);
+  timers = [];
+  cancelAnimationFrame(loop);
+  zoom?.cancel();
+  layer.hidden = true;
+  $("#cmd").disabled = false;
+  $("#cmd").focus({ preventScroll: true });
+}
+
+function openLayer(kind) {
+  layer.className = kind;
+  layer.hidden = false;
+  screen.width = innerWidth;
+  screen.height = innerHeight;
+  pen.clearRect(0, 0, screen.width, screen.height);
+  log.textContent = "";
+  layer.querySelector("button").focus();
+}
+
+function typeLines(lines, done) {
+  const text = lines.join("\n");
+  let i = 0;
+  (function type() {
+    log.textContent = text.slice(0, ++i);
+    if (i < text.length) later(type, text[i - 1] === "\n" ? 280 : 28);
+    else later(done, 1800);
+  })();
+}
+
+const effects = {
+  matrix() {
+    openLayer("matrix");
+    const drops = Array.from(
+      { length: Math.ceil(screen.width / 18) },
+      () => Math.random() * -40,
+    );
+    let last = 0;
+    (function rain(time) {
+      loop = requestAnimationFrame(rain);
+      if (time - last < 55) return;
+      last = time;
+      pen.fillStyle = "rgba(3, 10, 7, 0.14)";
+      pen.fillRect(0, 0, screen.width, screen.height);
+      pen.fillStyle = "#36b879";
+      pen.font = "16px monospace";
+      drops.forEach((row, col) => {
+        pen.fillText(
+          String.fromCharCode(0x30a0 + Math.random() * 96),
+          col * 18,
+          row * 18,
+        );
+        drops[col] =
+          row * 18 > screen.height && Math.random() > 0.97 ? 0 : row + 1;
+      });
+    })(0);
+    later(stopEffect, 9000);
+  },
+  doom() {
+    openLayer("doom");
+    const bits = Array.from({ length: innerWidth < 700 ? 140 : 320 }, () => {
+      const angle = Math.random() * 6.283;
+      const speed = 2 + Math.random() * 9;
+      return {
+        x: innerWidth / 2,
+        y: innerHeight / 2,
+        dx: Math.cos(angle) * speed,
+        dy: Math.sin(angle) * speed,
+        size: 2 + Math.random() * 7,
+      };
+    });
+    (function burst() {
+      pen.clearRect(0, 0, screen.width, screen.height);
+      bits.forEach((bit) => {
+        bit.x += bit.dx;
+        bit.y += bit.dy;
+        bit.dx *= 0.98;
+        bit.dy = bit.dy * 0.98 + 0.08;
+        pen.fillStyle = bit.size > 6 ? "#e7ece9" : "#b3202a";
+        pen.fillRect(bit.x, bit.y, bit.size, bit.size);
+      });
+      loop = requestAnimationFrame(burst);
+    })();
+    later(() => layer.classList.add("fade"), 2600);
+    later(stopEffect, 3600);
+  },
+  snap() {
+    const at = `50% ${scrollY + innerHeight / 2}px`;
+    const full = { clipPath: `circle(150vmax at ${at})` };
+    const point = { clipPath: `circle(3px at ${at})` };
+    zoom = document.body.animate(
+      [
+        full,
+        { ...full, offset: 0.2 },
+        { ...point, offset: 0.55 },
+        { ...point, offset: 0.7 },
+        full,
+      ],
+      { duration: 2600, easing: "ease-in-out" },
+    );
+    later(stopEffect, 2650);
+  },
+  hack() {
+    openLayer("hack");
+    typeLines(
+      [
+        "SIMULATION. Nothing on your device is being accessed.",
+        "> locating the architect's blueprint",
+        "> compiling Flutter modules ....... done",
+        "> wiring Laravel services ......... done",
+        "> querying MySQL tables ........... done",
+        "> result: this developer builds real systems.",
+        "> suggested next command: contact",
+      ],
+      stopEffect,
+    );
+  },
+};
+
+const boot = [
+  "Restarting command center...",
+  "Loading experience...",
+  "Loading projects...",
+  "Restoring command history...",
+  "System ready. Type help.",
+];
+const replyOnly = {
+  sudo: () =>
+    "Administrator mode requested.\nPermission denied: only the architect holds that key.\n(Playful response. No real privileges exist here.)",
+  whoami: () =>
+    "Visitor, you are a guest of the architect.\n\nThe architect: Dhanush Kumar\nRole: Software Developer, Revstar Solution Pvt Ltd\nCraft: Flutter, Laravel, Python, MySQL\nBase: Chennai, India",
+};
+
+const runBase = $("#cli").onsubmit;
+$("#cli").onsubmit = (event) => {
+  event.preventDefault();
+  if (busy) return;
+  const command = $("#cmd").value.trim().toLowerCase();
+  const name = command.startsWith("sudo ") ? "sudo" : command;
+  if (
+    !Object.hasOwn(effects, name) &&
+    !Object.hasOwn(replyOnly, name) &&
+    name !== "reboot"
+  )
+    return runBase(event);
+  $("#cmd").value = "";
+  past.push(command);
+  at = past.length;
+  if (replyOnly[name]) return say("> " + command + "\n" + replyOnly[name]());
+  if (name === "reboot") {
+    $("#out").textContent = "";
+    if (still) return say(boot.join("\n"));
+    busy = true;
+    $("#cmd").disabled = true;
+    boot.forEach((line, i) => later(() => say(line), i * 600));
+    later(stopEffect, boot.length * 600);
+    return;
+  }
+  say(
+    "> " +
+      command +
+      (still
+        ? "\nAnimation is off because reduced motion is on. Use Play effects at the top to enable it."
+        : "\nRunning. Press Esc to exit."),
+  );
+  if (still) return;
+  busy = true;
+  $("#cmd").disabled = true;
+  effects[name]();
+};
+layer.querySelector("button").onclick = stopEffect;
+addEventListener("keydown", (event) => {
+  if (event.key === "Escape") stopEffect();
+});

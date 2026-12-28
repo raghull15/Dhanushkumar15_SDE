@@ -17,12 +17,14 @@
     <link
       href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Inter:wght@400;600&display=swap"
       rel="stylesheet"
+      media="print"
+      onload="this.media=\'all\'"
     />
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
     <nav>
-      <a href="#home">My Polio</a>
+      <a href="#home">My Folio</a>
       <div class="links">
         <a href="#about">About</a><a href="#experience">Experience</a
         ><a href="#projects">Projects</a><a href="#arsenal">Skills</a
@@ -112,11 +114,12 @@
             class="portrait"
             aria-label="Activate the energy field around Dhanush’s photo"
           >
-            <span class="smoke"><i></i><i></i><i></i></span
-            ><span class="frame"
+            <span class="frame"
               ><img
                 src="d.jpg"
                 alt="Dhanush Kumar"
+                decoding="async"
+                fetchpriority="high"
                 onerror="this.closest('.portrait').remove()"
             /></span>
           </button>
@@ -505,8 +508,11 @@
     >
       <button type="button" id="leave">EXIT</button>
     </div>
-    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4.4.1/dist/email.min.js"></script>
-    <script src="config.js"></script>
-    <script src="script.js"></script>
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4.4.1/dist/email.min.js"
+    ></script>
+    <script defer src="config.js"></script>
+    <script defer src="script.js"></script>
   </body>
 </html>

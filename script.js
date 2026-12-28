@@ -621,9 +621,10 @@ if (portrait) {
   portrait.addEventListener("pointerleave", calm);
   portrait.addEventListener("click", () => {
     if (still) return;
-    for (let i = 0; i < 18; i++) {
+    const count = innerWidth < 700 ? 10 : 18;
+    for (let i = 0; i < count; i++) {
       const s = document.createElement("em"),
-        a = (i / 18) * 6.283,
+        a = (i / count) * 6.283,
         cos = Math.cos(a),
         sin = Math.sin(a);
       s.className = "puff";
@@ -675,14 +676,14 @@ function conjure(el, letters) {
     el.append(box);
   });
 }
-conjure($("#home h1"), true);
-conjure($(".title"), true);
+conjure($("#home h1"), innerWidth > 700);
+conjure($(".title"), innerWidth > 700);
 conjure($(".quote"), false);
 const reveal = new IntersectionObserver(
   (es) =>
     es.forEach((e) => {
       if (e.isIntersecting) {
-        conjure(e.target, true);
+        conjure(e.target, innerWidth > 700);
         reveal.unobserve(e.target);
       }
     }),

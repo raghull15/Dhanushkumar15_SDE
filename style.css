@@ -62,3 +62,71 @@ figure{grid-template-columns:auto 1fr;align-items:center}figure img{width:100%;m
 canvas{height:230px;object-fit:contain;background:#071f19}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;translate:0}}
+
+/* command navigation */
+nav{align-items:center;flex-wrap:nowrap}
+#burger,#shut{width:48px;height:48px;background:none;border:1px solid #c4cbc855;color:inherit;cursor:pointer}
+#burger i{display:block;width:22px;height:2px;margin:5px auto;background:currentColor;transition:.3s}
+#burger[aria-expanded=true] i:nth-child(1){transform:translateY(7px) rotate(45deg)}
+#burger[aria-expanded=true] i:nth-child(2){opacity:0}
+#burger[aria-expanded=true] i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+#menu{margin:0 0 0 auto;padding:0;border:0;border-left:1px solid #c4cbc866;width:min(480px,92vw);height:100dvh;max-height:100dvh;max-width:none;background:#080b0a;color:#c4cbc8;overflow:auto}
+#menu[open]{animation:slide .45s cubic-bezier(.2,.8,.2,1)}
+#menu::backdrop{background:#000a}
+html:has(#menu[open]){overflow:hidden}
+@keyframes slide{from{translate:100% 0}}
+.panel{min-height:100%;display:flex;flex-direction:column;padding:1rem clamp(1.2rem,6vw,2.5rem) max(1.5rem,env(safe-area-inset-bottom));background:linear-gradient(160deg,#0b3d2e88,transparent 60%)}
+#shut{align-self:flex-end;font-size:2rem;line-height:1}
+.net,.online{font:.75rem ui-monospace,monospace;letter-spacing:.08em}
+.net{padding-block:1rem;background:linear-gradient(90deg,transparent,#36b879,transparent) bottom/40% 1px no-repeat;animation:scan 4s linear infinite}
+@keyframes scan{from{background-position:-70% 100%}to{background-position:170% 100%}}
+#menu ul{list-style:none;padding:0;margin-block:.5rem}
+#menu li{margin:0;border-bottom:1px solid #c4cbc822;animation:rise .4s calc(.15s + var(--i)*.06s) both}
+#menu li a{display:flex;align-items:center;gap:1rem;min-height:clamp(52px,8.5dvh,72px);font:600 clamp(1.4rem,6vw,2.1rem) Cinzel,serif;text-transform:uppercase;text-decoration:none;border-left:3px solid transparent;padding-left:.6rem;transition:.25s}
+#menu li a:hover,#menu li a:focus-visible{border-color:#36b879;background:linear-gradient(90deg,#0b3d2e,transparent);color:#fff;padding-left:1.1rem}
+#menu small{font:.75rem ui-monospace,monospace;color:#36b879}
+.more{display:flex;flex-wrap:wrap;gap:0 1.2rem}.more a{display:inline-flex;align-items:center;min-height:44px}
+.online{margin-top:auto;padding-top:1rem}
+.online::before{content:"";display:inline-block;width:8px;height:8px;margin-right:.6rem;border-radius:50%;background:#36b879;animation:blink 2s infinite}
+@keyframes blink{50%{opacity:.3}}
+.arrive h2{animation:arrive .9s ease}@keyframes arrive{from{opacity:.2;text-shadow:0 0 24px #36b879;translate:-12px 0}}
+
+/* hero and portrait */
+header{overflow:clip;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) 70px}
+header figure{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;position:relative;padding:1.5rem}
+.portrait{position:relative;width:100%;max-width:320px;padding:0;border:0;background:none;cursor:pointer;isolation:isolate;-webkit-tap-highlight-color:transparent}
+.frame{display:block;position:relative;overflow:hidden;border:1px solid #c4cbc8;box-shadow:0 20px 50px #0009,0 0 30px #36b87933;transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .2s,box-shadow .3s}
+.frame::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 40%,#ffffff33 50%,transparent 60%);translate:-110% 0;transition:translate .8s}
+.portrait .frame img{display:block;width:100%;max-width:none;height:auto;aspect-ratio:auto;border:0}
+.smoke,.wave{position:absolute;inset:0;pointer-events:none;z-index:-1}
+.smoke i{position:absolute;width:75%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#c4cbc877,#36b87933 40%,transparent 70%);filter:blur(14px);left:-20%;bottom:-8%;animation:drift 9s ease-in-out infinite alternate}
+.smoke i:nth-child(2){left:45%;bottom:30%;animation-duration:13s}
+.smoke i:nth-child(3){left:10%;bottom:65%;animation-duration:11s;animation-delay:-5s}
+@keyframes drift{to{transform:translate(20%,-18%) scale(1.25)}}
+.wave{border:1px solid #36b879;border-radius:45%;opacity:0;animation:wave 4.5s ease-out infinite}
+.wave+.wave{animation-delay:2.2s}
+@keyframes wave{0%{transform:scale(.9);opacity:.7}100%{transform:scale(1.14);opacity:0}}
+.portrait.active .frame,.portrait:focus-visible .frame{box-shadow:0 20px 50px #0009,0 0 45px #36b87999}
+.portrait.active .frame::after{translate:110% 0}
+.portrait.active .smoke{filter:brightness(1.5)}
+.portrait.active .wave{border-width:2px}
+.portrait.pulse{animation:impact .35s}
+.portrait.pulse .smoke{animation:burst .9s ease-out}
+.portrait.pulse::after{content:"";position:absolute;inset:8%;border:3px solid #36b879;border-radius:50%;pointer-events:none;animation:ring .9s ease-out forwards}
+@keyframes impact{25%{translate:-3px 1px}50%{translate:3px -1px}75%{translate:-2px 0}}
+@keyframes burst{50%{transform:scale(1.25)}}
+@keyframes ring{to{transform:scale(1.45);opacity:0}}
+.paused *{animation-play-state:paused!important}
+header figure #emblem{position:absolute;right:0;bottom:0;z-index:2}
+header figure .mask{width:64px}
+@media(max-width:760px){
+header{grid-template-columns:minmax(0,1fr);gap:.5rem;padding-block:1.5rem 4rem}
+header figure{padding:1.5rem 1.5rem 1rem;width:100%}
+.portrait{max-width:min(280px,100%)}
+header figure .mask{width:52px}
+header figure #emblem{right:max(0px,calc(50% - 170px))}
+header::after{height:45px}
+.acts .btn{flex:1 1 9rem}
+section{padding-block:2.5rem}
+}
+@media(prefers-reduced-motion:reduce){#menu,.portrait,.portrait *,.portrait::after{animation:none!important}.wave{display:none}}

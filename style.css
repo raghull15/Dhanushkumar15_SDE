@@ -61,7 +61,7 @@ figure{grid-template-columns:auto 1fr;align-items:center}figure img{width:100%;m
 .job,.project{grid-template-columns:minmax(0,1fr)}
 canvas{height:230px;object-fit:contain;background:#071f19}
 }
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;translate:0}}
+
 
 /* command navigation */
 nav{align-items:center;flex-wrap:nowrap}
@@ -128,7 +128,7 @@ header::after{height:45px}
 .acts .btn{flex:1 1 9rem}
 section{padding-block:2.5rem}
 }
-@media(prefers-reduced-motion:reduce){#menu,.portrait,.portrait *,.portrait::after{animation:none!important}.wave{display:none}}
+
 
 /* full width, text links on tablet and up, menu on phones */
 main{max-width:none;padding:0}
@@ -157,4 +157,10 @@ main{overflow-x:clip}
 .rv.slide.in{translate:0 0}
 .puff{position:absolute;z-index:1;width:38%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;pointer-events:none;background:radial-gradient(circle,#dfe8e4cc,#36b87966 40%,transparent 70%);filter:blur(10px);opacity:0;animation:puff 1.8s ease-out forwards}
 @keyframes puff{20%{opacity:.85}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(1.7)}}
-@media(prefers-reduced-motion:reduce){.rv.slide{translate:0 0}}
+
+
+html.calm{scroll-behavior:auto}
+html.calm *,html.calm *::before,html.calm *::after{animation:none!important;transition:none!important}
+html.calm .rv{opacity:1;translate:0 0}
+.certs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 3rem}
+.certs article{border-top:1px solid var(--line);padding-block:1.2rem}

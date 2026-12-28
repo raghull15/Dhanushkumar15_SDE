@@ -161,9 +161,11 @@ bulb.onclick = () => {
   root.dataset.lit = on ? "1" : "0";
   store("dk-lit", root.dataset.lit);
   bulb.setAttribute("aria-pressed", on);
-  bulb.classList.remove("pull");
-  void bulb.offsetWidth;
-  bulb.classList.add("pull");
+  if (!still) {
+    bulb
+      .querySelector(".cord")
+      .animate({ transform: ["none", "translateY(22px)", "none"] }, 350);
+  }
 };
 
 let taps = 0;

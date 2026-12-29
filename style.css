@@ -1351,14 +1351,6 @@ header::before {
     max-width: clamp(260px, calc((100vh - 130px) * 0.75), 460px);
   }
 }
-.portrait .flame {
-  border: 0;
-  background: none;
-  position: absolute;
-  z-index: -1;
-  max-width: none;
-  pointer-events: none;
-}
 @media (min-width: 761px) {
   body header {
     --fit: 1;
@@ -1485,4 +1477,16 @@ header + section {
   body header .intro > p:not(.title, .quote, .acts) {
     font-size: 0.92rem;
   }
+}
+.portrait .aura {
+  position: absolute;
+  z-index: -1;
+  max-width: none;
+  border: 0;
+  background: none;
+  opacity: 0;
+  pointer-events: none;
+  transform-origin: bottom center;
+  -webkit-mask-image: linear-gradient(#000 70%, transparent 96%);
+  mask-image: linear-gradient(#000 70%, transparent 96%);
 }

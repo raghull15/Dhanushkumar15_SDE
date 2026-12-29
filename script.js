@@ -621,19 +621,61 @@ if (portrait) {
     );
   });
   portrait.addEventListener("pointerleave", calm);
+  let burning = false;
   portrait.addEventListener("click", () => {
-    if (still) return;
-    const count = innerWidth < 700 ? 10 : 18;
-    for (let i = 0; i < count; i++) {
-      const s = document.createElement("em"),
-        a = (i / count) * 6.283,
-        cos = Math.cos(a),
-        sin = Math.sin(a);
-      s.className = "puff";
-      s.style.cssText = `left:${50 + cos * 52}%;top:${50 + sin * 52}%;--x:${cos * 45}px;--y:${sin * 45 - 25}px;animation-delay:${Math.random() * 0.25}s`;
-      portrait.append(s);
-      setTimeout(() => s.remove(), 2200);
-    }
+    const img = frameEl.querySelector("img");
+    if (still || burning || !img.naturalWidth) return;
+    burning = true;
+    const w = frameEl.offsetWidth;
+    const h = frameEl.offsetHeight;
+    const pad = Math.round(w * 0.2);
+    const canvas = document.createElement("canvas");
+    canvas.className = "flame";
+    canvas.width = w + pad * 2;
+    canvas.height = h + pad;
+    canvas.style.cssText = `left:${-pad}px;top:${-pad}px;width:${canvas.width}px;height:${canvas.height}px`;
+    portrait.append(canvas);
+    const ctx = canvas.getContext("2d");
+    const edges = outline(img, w, h).map(([x, y]) => [x + pad, y + pad]);
+    const glows = ["255, 232, 150", "255, 128, 24", "214, 34, 24"].map(sprite);
+    const flames = [];
+    const start = performance.now();
+    (function burn(now) {
+      const age = now - start;
+      if (age < 1500) {
+        for (let i = 0; i < (innerWidth < 700 ? 9 : 18); i++) {
+          const [x, y] = edges[Math.floor(Math.random() * edges.length)];
+          flames.push({
+            x,
+            y,
+            life: 0,
+            size: w * (0.05 + Math.random() * 0.07),
+            drift: Math.random() - 0.5,
+            rise: 1 + Math.random() * 2.2,
+          });
+        }
+      }
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (let i = flames.length - 1; i >= 0; i--) {
+        const f = flames[i];
+        f.life += 0.028;
+        if (f.life >= 1) {
+          flames.splice(i, 1);
+          continue;
+        }
+        f.x += f.drift + Math.sin((f.life + i) * 7) * 0.6;
+        f.y -= f.rise;
+        const size = f.size * (1 - f.life * 0.7);
+        const glow = glows[f.life < 0.25 ? 0 : f.life < 0.6 ? 1 : 2];
+        ctx.globalAlpha = (1 - f.life) * 0.55;
+        ctx.drawImage(glow, f.x - size / 2, f.y - size * 1.5, size, size * 2.2);
+      }
+      if (flames.length) requestAnimationFrame(burn);
+      else {
+        canvas.remove();
+        burning = false;
+      }
+    })(start);
   });
   new IntersectionObserver(([e]) =>
     portrait.classList.toggle("paused", !e.isIntersecting),
@@ -1057,3 +1099,50 @@ addEventListener(
 );
 window.visualViewport?.addEventListener("resize", fit);
 window.visualViewport?.addEventListener("scroll", fit);
+
+function sprite(rgb) {
+  const dot = document.createElement("canvas");
+  dot.width = dot.height = 64;
+  const ctx = dot.getContext("2d");
+  const fade = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
+  fade.addColorStop(0, `rgba(${rgb}, 1)`);
+  fade.addColorStop(1, `rgba(${rgb}, 0)`);
+  ctx.fillStyle = fade;
+  ctx.fillRect(0, 0, 64, 64);
+  return dot;
+}
+
+function outline(img, width, height) {
+  const cols = 90;
+  const rows = Math.round((cols * height) / width);
+  const probe = document.createElement("canvas");
+  probe.width = cols;
+  probe.height = rows;
+  const ctx = probe.getContext("2d");
+  const points = [];
+  try {
+    ctx.drawImage(img, 0, 0, cols, rows);
+    const { data } = ctx.getImageData(0, 0, cols, rows);
+    const solid = (x, y) =>
+      x >= 0 && x < cols && y >= 0 && data[(y * cols + x) * 4 + 3] > 128;
+    for (let y = 0; y < rows * 0.85; y++) {
+      for (let x = 0; x < cols; x++) {
+        if (
+          solid(x, y) &&
+          !(solid(x - 1, y) && solid(x + 1, y) && solid(x, y - 1))
+        ) {
+          points.push([(x / cols) * width, (y / rows) * height]);
+        }
+      }
+    }
+  } catch {}
+  if (points.length < 20) {
+    for (let a = Math.PI; a <= Math.PI * 2; a += 0.05) {
+      points.push([
+        width * (0.5 + Math.cos(a) * 0.38),
+        height * (0.6 + Math.sin(a) * 0.48),
+      ]);
+    }
+  }
+  return points;
+}

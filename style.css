@@ -1076,3 +1076,11 @@ html.calm header * {
   border: 0;
   cursor: pointer;
 }
+header + section {
+  border-top: 0;
+}
+@media (min-width: 700px) and (orientation: landscape) and (min-height: 501px) {
+  .portrait img {
+    height: calc(100svh - 90px);
+  }
+}

@@ -1079,3 +1079,59 @@ addEventListener(
 );
 window.visualViewport?.addEventListener("resize", fit);
 window.visualViewport?.addEventListener("scroll", fit);
+
+function trimPhoto(img) {
+  if (img.dataset.trimmed) return;
+  img.dataset.trimmed = "true";
+  const full = document.createElement("canvas");
+  full.width = img.naturalWidth;
+  full.height = img.naturalHeight;
+  const ctx = full.getContext("2d", { willReadFrequently: true });
+  ctx.drawImage(img, 0, 0);
+  let data;
+  try {
+    data = ctx.getImageData(0, 0, full.width, full.height).data;
+  } catch {
+    return;
+  }
+  let top = full.height;
+  let left = full.width;
+  let right = 0;
+  let bottom = 0;
+  for (let y = 0; y < full.height; y++) {
+    for (let x = 0; x < full.width; x++) {
+      if (data[(y * full.width + x) * 4 + 3] > 40) {
+        top = Math.min(top, y);
+        bottom = Math.max(bottom, y);
+        left = Math.min(left, x);
+        right = Math.max(right, x);
+      }
+    }
+  }
+  if (right <= left || bottom <= top) return;
+  const cut = document.createElement("canvas");
+  cut.width = right - left + 1;
+  cut.height = bottom - top + 1;
+  cut
+    .getContext("2d")
+    .drawImage(
+      full,
+      left,
+      top,
+      cut.width,
+      cut.height,
+      0,
+      0,
+      cut.width,
+      cut.height,
+    );
+  img.width = cut.width;
+  img.height = cut.height;
+  img.src = cut.toDataURL("image/png");
+}
+
+const photo = $(".portrait img");
+if (photo) {
+  if (photo.complete && photo.naturalWidth) trimPhoto(photo);
+  else photo.addEventListener("load", () => trimPhoto(photo), { once: true });
+}

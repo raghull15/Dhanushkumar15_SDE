@@ -1359,3 +1359,15 @@ header::before {
   max-width: none;
   pointer-events: none;
 }
+@media (min-width: 761px) {
+  header {
+    padding-top: 0.5rem;
+  }
+  header .intro {
+    align-self: start;
+    padding-top: 2rem;
+  }
+  header .portrait .frame img {
+    margin-top: -6%;
+  }
+}

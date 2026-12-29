@@ -1365,7 +1365,7 @@ header::before {
   }
   header .intro {
     align-self: start;
-    padding-top: 2rem;
+    padding-top: 10rem;
   }
   header .portrait .frame img {
     margin-top: -10%;

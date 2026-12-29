@@ -1586,3 +1586,37 @@ body header .portrait.out .frame img {
     clip-path: inset(0 calc(3.7% + 10px) calc(18.3% + 10px));
   }
 }
+body header .portrait::before {
+  inset: 3% 3% 2%;
+}
+body header .portrait .frame img {
+  transform: scale(0.94);
+  clip-path: inset(0 calc(2.2% + 9px) calc(2.2% + 9px));
+}
+body header .portrait.out .frame img {
+  transform: translateZ(40px) scale(1.03);
+  clip-path: inset(-10% -10% 0);
+}
+@media (min-width: 761px) {
+  body header .portrait .frame img {
+    height: calc(100svh - 95px);
+    min-height: 440px;
+    max-height: 760px;
+    max-width: none;
+  }
+}
+@media (max-width: 760px) {
+  body header .portrait::before {
+    bottom: 8%;
+  }
+  body header .portrait .frame img {
+    height: min(56svh, 125vw, 520px);
+    max-width: none;
+  }
+  body header .portrait:not(.out) .frame img {
+    clip-path: inset(0 calc(2.2% + 9px) calc(8.6% + 9px));
+  }
+  body header .intro {
+    margin-top: -2rem;
+  }
+}

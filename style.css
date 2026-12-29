@@ -1359,3 +1359,36 @@ header::before {
   max-width: none;
   pointer-events: none;
 }
+@media (min-width: 761px) {
+  body header {
+    --fit: 1;
+    height: calc(100svh - 56px);
+    min-height: 470px;
+    max-height: 840px;
+    padding-block: 0;
+    grid-template-rows: minmax(0, 1fr);
+  }
+  body header .intro {
+    align-self: center;
+    padding: 0;
+  }
+  body header figure {
+    align-self: end;
+    margin: 0;
+    padding: 0;
+  }
+  body header .portrait {
+    width: auto;
+    max-width: 100%;
+  }
+  body header .portrait .frame img {
+    width: auto;
+    height: calc(100svh - 80px);
+    min-height: 446px;
+    max-height: 780px;
+    max-width: 100%;
+    margin: 0;
+    object-fit: contain;
+    object-position: bottom;
+  }
+}

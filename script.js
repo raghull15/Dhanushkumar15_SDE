@@ -624,11 +624,10 @@ if (portrait) {
   portrait.addEventListener("click", () => {
     const img = frameEl.querySelector("img");
     if (still || !img.naturalWidth || portrait.querySelector(".aura")) return;
-    const layers = [
-      { blur: 18, scale: 1.08, peak: 1 },
-      { blur: 3, scale: 1.022, peak: 1 },
-    ];
-    layers.forEach(({ blur, scale, peak }) => {
+    [
+      { blur: 18, scale: 1.08 },
+      { blur: 3, scale: 1.022 },
+    ].forEach(({ blur, scale }) => {
       const canvas = document.createElement("canvas");
       canvas.className = "aura";
       canvas.width = img.naturalWidth;
@@ -647,7 +646,7 @@ if (portrait) {
       canvas.animate(
         [
           { opacity: 0, transform: "scale(1)" },
-          { opacity: peak, transform: `scale(${scale})`, offset: 0.35 },
+          { opacity: 1, transform: `scale(${scale})`, offset: 0.35 },
           { opacity: 0, transform: `scale(${scale + 0.02})` },
         ],
         {

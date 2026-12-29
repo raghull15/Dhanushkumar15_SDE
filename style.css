@@ -806,32 +806,6 @@ main {
 .rv.slide.in {
   translate: 0 0;
 }
-.puff {
-  position: absolute;
-  z-index: 1;
-  width: 38%;
-  aspect-ratio: 1;
-  translate: -50% -50%;
-  border-radius: 50%;
-  pointer-events: none;
-  background: radial-gradient(
-    circle,
-    #dfe8e4cc,
-    #36b87966 40%,
-    transparent 70%
-  );
-  opacity: 0;
-  animation: puff 1.8s ease-out forwards;
-}
-@keyframes puff {
-  20% {
-    opacity: 0.85;
-  }
-  100% {
-    opacity: 0;
-    transform: translate(var(--x), var(--y)) scale(1.7);
-  }
-}
 
 html.calm {
   scroll-behavior: auto;
@@ -1134,7 +1108,15 @@ header .portrait:focus-visible .frame {
       #000 84%,
       transparent
     ),
-    linear-gradient(to bottom, transparent, #000 9%, #000 68%, #000a 82%, #0003 92%, transparent 99%);
+    linear-gradient(
+      to bottom,
+      transparent,
+      #000 9%,
+      #000 68%,
+      #000a 82%,
+      #0003 92%,
+      transparent 99%
+    );
   mask-image: linear-gradient(
       to right,
       transparent,
@@ -1142,7 +1124,15 @@ header .portrait:focus-visible .frame {
       #000 84%,
       transparent
     ),
-    linear-gradient(to bottom, transparent, #000 9%, #000 68%, #000a 82%, #0003 92%, transparent 99%);
+    linear-gradient(
+      to bottom,
+      transparent,
+      #000 9%,
+      #000 68%,
+      #000a 82%,
+      #0003 92%,
+      transparent 99%
+    );
 }
 header .portrait .frame img {
   aspect-ratio: auto 4 / 5;
@@ -1170,14 +1160,16 @@ header .portrait .frame img {
   header figure::before {
     inset: 8% 10%;
   }
-  .puff {
-    width: 30%;
-  }
 }
 
 header figure::before {
   inset: -10% -14%;
-  background: radial-gradient(ellipse closest-side, #36b87940, #36b87924 62%, transparent);
+  background: radial-gradient(
+    ellipse closest-side,
+    #36b87940,
+    #36b87924 62%,
+    transparent
+  );
 }
 @media (max-width: 760px) {
   header figure::before {
@@ -1262,10 +1254,26 @@ header figure {
 }
 header figure::before {
   inset: -8% -20% 0;
-  background:
-    radial-gradient(ellipse 42% 50% at 50% 38%, var(--beam), var(--beam-soft) 60%, transparent),
-    linear-gradient(90deg, transparent 18%, var(--beam-soft) 18% 22%, transparent 22% 78%, var(--beam-soft) 78% 86%, transparent 86%);
-  -webkit-mask-image: linear-gradient(transparent, #000 25%, #000 75%, transparent);
+  background: radial-gradient(
+      ellipse 42% 50% at 50% 38%,
+      var(--beam),
+      var(--beam-soft) 60%,
+      transparent
+    ),
+    linear-gradient(
+      90deg,
+      transparent 18%,
+      var(--beam-soft) 18% 22%,
+      transparent 22% 78%,
+      var(--beam-soft) 78% 86%,
+      transparent 86%
+    );
+  -webkit-mask-image: linear-gradient(
+    transparent,
+    #000 25%,
+    #000 75%,
+    transparent
+  );
   mask-image: linear-gradient(transparent, #000 25%, #000 75%, transparent);
 }
 header .portrait {
@@ -1327,4 +1335,27 @@ header::before {
   header .portrait {
     max-width: min(600px, max(400px, 58vh));
   }
+}
+@media (min-width: 761px) {
+  header {
+    min-height: 0;
+    padding-block: 1.5rem 0;
+  }
+  header .intro {
+    padding-bottom: 1.5rem;
+  }
+  header h1 {
+    font-size: clamp(3.2rem, min(9vw, 18vh), 8rem);
+  }
+  header .portrait {
+    max-width: clamp(260px, calc((100vh - 130px) * 0.66), 460px);
+  }
+}
+.portrait .flame {
+  border: 0;
+  background: none;
+  position: absolute;
+  z-index: -1;
+  max-width: none;
+  pointer-events: none;
 }

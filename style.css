@@ -40,7 +40,6 @@ body {
 h1,
 h2,
 h3,
-.title,
 nav > a {
   font-family: Cinzel, Georgia, serif;
   line-height: 1.2;
@@ -85,85 +84,11 @@ main {
   margin: auto;
   padding-inline: 1.2rem;
 }
-header {
-  position: relative;
-  display: grid;
-  grid-template-columns: 1.5fr 1fr 70px;
-  gap: 1.5rem;
-  align-items: center;
-  padding-block: 4rem 7rem;
-  background: none;
-}
-header::after {
-  content: "";
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 70px;
-  background: var(--panel);
-  clip-path: polygon(
-    0 100%,
-    0 60%,
-    6% 60%,
-    8% 10%,
-    10% 60%,
-    20% 60%,
-    20% 35%,
-    24% 35%,
-    26% 0,
-    28% 35%,
-    32% 35%,
-    32% 70%,
-    45% 70%,
-    47% 20%,
-    50% 0,
-    53% 20%,
-    55% 70%,
-    68% 70%,
-    68% 35%,
-    72% 35%,
-    74% 5%,
-    76% 35%,
-    80% 60%,
-    90% 60%,
-    92% 15%,
-    94% 60%,
-    100% 60%,
-    100% 100%
-  );
-}
-.intro {
-  animation: rise 0.9s both;
-}
 @keyframes rise {
   from {
     opacity: 0;
     translate: 0 24px;
   }
-}
-.status {
-  color: #36b879;
-  font-size: 0.9rem;
-}
-[data-lit="1"] .status {
-  color: #0b3d2e;
-}
-.title {
-  font-size: clamp(1.2rem, 2.5vw, 1.6rem);
-  margin-bottom: 1rem;
-}
-.quote {
-  font:
-    italic clamp(1.2rem, 2.4vw, 1.6rem) / 1.45 Georgia,
-    serif;
-  margin-bottom: 1rem;
-}
-.acts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.8rem;
-  margin-top: 1.5rem;
 }
 .btn {
   display: inline-flex;
@@ -187,19 +112,6 @@ header::after {
   color: #e7ece9;
   border-color: #36b879;
 }
-figure {
-  display: grid;
-  justify-items: center;
-  gap: 1rem;
-}
-figure img {
-  width: min(100%, 260px);
-  aspect-ratio: 4/5;
-  object-fit: cover;
-  object-position: top;
-  border: 3px double var(--mut);
-}
-#emblem,
 #bulb {
   background: none;
   border: 0;
@@ -390,28 +302,11 @@ textarea {
   translate: 0;
 }
 @media (max-width: 760px) {
-  header {
-    grid-template-columns: minmax(0, 1fr);
-    padding-top: 2rem;
-    text-align: left;
-  }
   #bulb {
     position: absolute;
     right: 0;
     top: 0;
     width: 44px;
-  }
-  .intro h1 {
-    padding-right: 50px;
-    font-size: clamp(2.6rem, 14vw, 4rem);
-  }
-  figure {
-    grid-template-columns: auto 1fr;
-    align-items: center;
-  }
-  figure img {
-    width: 100%;
-    max-width: 180px;
   }
   .mask {
     width: 70px;
@@ -426,7 +321,6 @@ textarea {
     background: #071f19;
   }
 }
-
 nav {
   align-items: center;
   flex-wrap: nowrap;
@@ -579,76 +473,6 @@ html:has(#menu[open]) {
     translate: -12px 0;
   }
 }
-
-header {
-  overflow: clip;
-  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) 70px;
-}
-header figure {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  justify-items: center;
-  position: relative;
-  padding: 1.5rem;
-}
-.portrait {
-  position: relative;
-  width: 100%;
-  max-width: 320px;
-  padding: 0;
-  border: 0;
-  background: none;
-  cursor: pointer;
-  isolation: isolate;
-  -webkit-tap-highlight-color: transparent;
-}
-.frame {
-  display: block;
-  position: relative;
-  overflow: hidden;
-  border: 1px solid #c4cbc8;
-  box-shadow:
-    0 20px 50px #0009,
-    0 0 30px #36b87933;
-  transform: perspective(800px) rotateX(var(--rx, 0deg))
-    rotateY(var(--ry, 0deg));
-  transition:
-    transform 0.2s,
-    box-shadow 0.3s;
-}
-.frame::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    115deg,
-    transparent 40%,
-    #ffffff33 50%,
-    transparent 60%
-  );
-  translate: -110% 0;
-  transition: translate 0.8s;
-}
-.portrait .frame img {
-  display: block;
-  width: 100%;
-  max-width: none;
-  height: auto;
-  aspect-ratio: auto;
-  border: 0;
-}
-.portrait.active .frame,
-.portrait:focus-visible .frame {
-  box-shadow:
-    0 20px 50px #0009,
-    0 0 45px #36b87999;
-}
-.portrait.active .frame::after {
-  translate: 110% 0;
-}
-.portrait.pulse {
-  animation: impact 0.35s;
-}
 @keyframes impact {
   25% {
     translate: -3px 1px;
@@ -666,53 +490,15 @@ header figure {
     opacity: 0;
   }
 }
-.paused * {
-  animation-play-state: paused !important;
-}
-header figure #emblem {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  z-index: 2;
-}
-header figure .mask {
-  width: 64px;
-}
 @media (max-width: 760px) {
-  header {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0.5rem;
-    padding-block: 1.5rem 4rem;
-  }
-  header figure {
-    padding: 1.5rem 1.5rem 1rem;
-    width: 100%;
-  }
-  .portrait {
-    max-width: min(280px, 100%);
-  }
-  header figure .mask {
-    width: 52px;
-  }
-  header figure #emblem {
-    right: max(0px, calc(50% - 170px));
-  }
-  header::after {
-    height: 45px;
-  }
-  .acts .btn {
-    flex: 1 1 9rem;
-  }
   section {
     padding-block: 2.5rem;
   }
 }
-
 main {
   max-width: none;
   padding: 0;
 }
-header,
 section {
   padding-inline: clamp(1.2rem, 6vw, 7rem);
 }
@@ -793,7 +579,6 @@ nav .links a.on {
   display: inline-block;
   animation: gather 1.1s var(--d) cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
-
 main {
   overflow-x: clip;
 }
@@ -806,7 +591,6 @@ main {
 .rv.slide.in {
   translate: 0 0;
 }
-
 html.calm {
   scroll-behavior: auto;
 }
@@ -829,7 +613,6 @@ html.calm .rv {
   border-top: 1px solid var(--line);
   padding-block: 1.2rem;
 }
-
 .certs {
   gap: 1.2rem;
 }
@@ -1019,130 +802,6 @@ html.locked {
     display: none;
   }
 }
-header {
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 0;
-  padding-block: 2rem 4rem;
-  isolation: isolate;
-}
-header .intro {
-  position: relative;
-  z-index: 2;
-  text-shadow: 0 1px 12px var(--bg);
-}
-header figure {
-  z-index: 1;
-  margin: 0 0 0 -10%;
-  width: 110%;
-  padding: 0;
-}
-header figure::before {
-  content: "";
-  position: absolute;
-  inset: -5% 0;
-  z-index: -1;
-  background: radial-gradient(
-    ellipse closest-side at 55% 45%,
-    #36b87933,
-    transparent 80%
-  );
-  pointer-events: none;
-}
-header .portrait {
-  max-width: 640px;
-}
-header .portrait .frame,
-header .portrait.active .frame,
-header .portrait:focus-visible .frame {
-  border: 0;
-  box-shadow: none;
-  -webkit-mask-image: linear-gradient(
-      to right,
-      transparent,
-      #000 30%,
-      #000 74%,
-      transparent
-    ),
-    linear-gradient(to bottom, transparent, #000 12%, #000 66%, transparent);
-  -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(
-      to right,
-      transparent,
-      #000 30%,
-      #000 74%,
-      transparent
-    ),
-    linear-gradient(to bottom, transparent, #000 12%, #000 66%, transparent);
-  mask-composite: intersect;
-}
-header #bulb {
-  position: absolute;
-  right: clamp(0.5rem, 2vw, 2rem);
-  top: 0;
-  z-index: 3;
-}
-@media (max-width: 760px) {
-  header {
-    grid-template-columns: minmax(0, 1fr);
-    padding-block: 1.5rem 3rem;
-  }
-  header figure {
-    margin: -0.5rem 0 0;
-    width: 100%;
-    padding: 0;
-  }
-  header .portrait {
-    max-width: min(480px, 100%);
-  }
-  header figure #emblem {
-    right: 0;
-  }
-}
-header .portrait .frame,
-header .portrait.active .frame,
-header .portrait:focus-visible .frame {
-  -webkit-mask-image: linear-gradient(
-      to right,
-      transparent,
-      #000 22%,
-      #000 84%,
-      transparent
-    ),
-    linear-gradient(
-      to bottom,
-      transparent,
-      #000 9%,
-      #000 68%,
-      #000a 82%,
-      #0003 92%,
-      transparent 99%
-    );
-  mask-image: linear-gradient(
-      to right,
-      transparent,
-      #000 22%,
-      #000 84%,
-      transparent
-    ),
-    linear-gradient(
-      to bottom,
-      transparent,
-      #000 9%,
-      #000 68%,
-      #000a 82%,
-      #0003 92%,
-      transparent 99%
-    );
-}
-header .portrait .frame img {
-  aspect-ratio: auto 4 / 5;
-}
-@media (min-width: 761px) {
-  header .portrait {
-    max-width: min(600px, 78vh);
-  }
-}
-
 @keyframes gather {
   from {
     opacity: 0;
@@ -1157,33 +816,6 @@ header .portrait .frame img {
   #menu::backdrop {
     backdrop-filter: none;
   }
-  header figure::before {
-    inset: 8% 10%;
-  }
-}
-
-header figure::before {
-  inset: -10% -14%;
-  background: radial-gradient(
-    ellipse closest-side,
-    #36b87940,
-    #36b87924 62%,
-    transparent
-  );
-}
-@media (max-width: 760px) {
-  header figure::before {
-    inset: 0 -6%;
-  }
-}
-@media (max-width: 760px) {
-  header figure {
-    margin-top: 1rem;
-  }
-}
-header .intro,
-header .intro * {
-  text-shadow: none;
 }
 #bulb {
   touch-action: manipulation;
@@ -1215,29 +847,82 @@ header .intro * {
   --beam: #36b87966;
   --beam-soft: #36b8792e;
 }
+[data-lit="1"] #bulb svg path:not(.glass, .wire) {
+  stroke: #2f463e;
+}
+
+.title,
+header h1 {
+  font-family: Cinzel, Georgia, serif;
+  line-height: 1.1;
+}
 header {
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-  min-height: min(calc(100svh - 70px), 900px);
-  padding-block: 2rem 0;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: clip;
+  isolation: isolate;
+  padding: 0 1.25rem 2rem;
+  text-align: center;
 }
-header::after {
-  display: none;
+header figure {
+  order: -1;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  padding-top: 0.75rem;
 }
-header::before {
+header figure::before {
   content: "";
   position: absolute;
-  left: clamp(1.2rem, 6vw, 7rem);
-  bottom: 1.5rem;
-  width: 35%;
-  height: 2px;
-  background: linear-gradient(90deg, #36b879 18%, var(--line) 18%, transparent);
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(
+    ellipse closest-side,
+    var(--beam),
+    var(--beam-soft) 55%,
+    transparent
+  );
+  pointer-events: none;
+}
+.portrait {
+  position: relative;
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  isolation: isolate;
+  -webkit-tap-highlight-color: transparent;
+}
+.portrait .frame {
+  display: block;
+  transform: perspective(800px) rotateX(var(--rx, 0deg))
+    rotateY(var(--ry, 0deg));
+  transition: transform 0.2s;
+  -webkit-mask-image: linear-gradient(#000 78%, transparent 99%);
+  mask-image: linear-gradient(#000 78%, transparent 99%);
+}
+.portrait img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: min(52svh, 115vw, 640px);
+  min-height: 250px;
+  object-fit: contain;
+  object-position: bottom;
 }
 header .intro {
-  padding-bottom: 3rem;
+  position: relative;
+  z-index: 2;
+  max-width: 40rem;
+  margin-top: -2.5rem;
+  animation: rise 0.9s both;
 }
 header h1 {
-  font-size: clamp(3.2rem, 9vw, 9rem);
-  line-height: 1.05;
+  font-size: clamp(3rem, 15vw, 6rem);
 }
 header h1 .dust,
 header h1:not(:has(.dust)),
@@ -1247,235 +932,128 @@ header .title .dust {
   background-clip: text;
   color: transparent;
 }
-header figure {
-  align-self: end;
-  margin: 0;
-  width: 100%;
+header .title {
+  font-size: clamp(1.05rem, 3.2vw, 1.7rem);
+  margin-bottom: 0.8rem;
 }
-header figure::before {
-  inset: -8% -20% 0;
-  background: radial-gradient(
-      ellipse 42% 50% at 50% 38%,
-      var(--beam),
-      var(--beam-soft) 60%,
-      transparent
-    ),
-    linear-gradient(
-      90deg,
-      transparent 18%,
-      var(--beam-soft) 18% 22%,
-      transparent 22% 78%,
-      var(--beam-soft) 78% 86%,
-      transparent 86%
-    );
-  -webkit-mask-image: linear-gradient(
-    transparent,
-    #000 25%,
-    #000 75%,
-    transparent
-  );
-  mask-image: linear-gradient(transparent, #000 25%, #000 75%, transparent);
+header .quote {
+  font:
+    italic clamp(1.05rem, 3vw, 1.5rem) / 1.45 Georgia,
+    serif;
+  margin-bottom: 0.75rem;
 }
-header .portrait {
-  max-width: min(600px, 56vh);
+header .intro p:not(.title, .quote, .acts) {
+  font-size: clamp(0.92rem, 2.2vw, 1.05rem);
+  max-width: 46ch;
+  margin-inline: auto;
 }
-header .portrait .frame,
-header .portrait.active .frame,
-header .portrait:focus-visible .frame {
-  -webkit-mask-image: linear-gradient(#000 80%, transparent 99%);
-  mask-image: linear-gradient(#000 80%, transparent 99%);
+header .acts {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
 }
-header .portrait .frame::after {
-  display: none;
+header .acts .btn {
+  flex: 0 1 12rem;
+  padding-inline: 0.6rem;
 }
-header .portrait .frame img {
-  aspect-ratio: auto 515 / 760;
+header #bulb {
+  position: absolute;
+  top: 0;
+  right: clamp(0.5rem, 2vw, 2rem);
+  z-index: 3;
+  width: clamp(40px, 5vw, 60px);
 }
-[data-lit="1"] #bulb svg path:not(.glass, .wire) {
-  stroke: #2f463e;
+#emblem {
+  position: absolute;
+  top: 0.75rem;
+  left: 0;
+  z-index: 2;
 }
-@media (max-width: 760px) {
+header .mask {
+  width: clamp(34px, 5vw, 60px);
+}
+@media (min-width: 700px) and (orientation: landscape) {
   header {
-    grid-template-columns: minmax(0, 1fr);
-    min-height: 0;
-    padding-block: 1.5rem 0;
-  }
-  header::before {
-    display: none;
-  }
-  header .intro {
-    padding-bottom: 0;
-  }
-  header h1 {
-    font-size: clamp(2.8rem, 15vw, 5rem);
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    grid-template-rows: minmax(0, 1fr);
+    column-gap: 1.5rem;
+    height: calc(100svh - 55px);
+    min-height: 440px;
+    max-height: 860px;
+    padding: 0 clamp(1.2rem, 6vw, 7rem);
+    text-align: left;
   }
   header figure {
-    margin-top: 1.5rem;
-  }
-  header figure::before {
-    inset: 0 -5%;
-  }
-  header .portrait {
-    max-width: min(380px, 92%);
-  }
-}
-@media (min-width: 1100px) {
-  header .title {
-    font-size: clamp(1.6rem, 2.2vw, 2.4rem);
-  }
-  header .quote {
-    font-size: clamp(1.6rem, 2.3vw, 2.5rem);
-    max-width: 22em;
-  }
-}
-header::before {
-  display: none;
-}
-@media (min-width: 761px) {
-  header .portrait {
-    max-width: min(600px, max(400px, 58vh));
-  }
-}
-@media (min-width: 761px) {
-  header {
+    order: 0;
+    grid-column: 2;
+    grid-row: 1;
+    align-self: stretch;
+    align-items: flex-end;
     min-height: 0;
-    padding-block: 1.5rem 0;
+    padding: 0;
+  }
+  .portrait img {
+    height: calc(100svh - 75px);
+    min-height: 420px;
+    max-height: 800px;
   }
   header .intro {
-    padding-bottom: 1.5rem;
+    grid-column: 1;
+    grid-row: 1;
+    align-self: center;
+    margin: 0;
   }
   header h1 {
-    font-size: clamp(3.2rem, min(9vw, 18vh), 8rem);
+    font-size: clamp(3rem, min(9vw, 17svh), 8.5rem);
   }
-  header .portrait {
-    max-width: clamp(260px, calc((100vh - 130px) * 0.75), 460px);
+  header .title {
+    font-size: clamp(1.1rem, min(2.2vw, 4.6svh), 2.2rem);
   }
-}
-@media (min-width: 761px) {
-  body header {
-    --fit: 1;
-    height: calc(100svh - 56px);
-    min-height: 470px;
-    max-height: 840px;
-    padding-block: 0;
-    grid-template-rows: minmax(0, 1fr);
+  header .quote {
+    font-size: clamp(1.1rem, min(2.3vw, 4.6svh), 2.2rem);
   }
-  body header .intro {
-    align-self: center;
-    padding: 0;
+  header .intro p:not(.title, .quote, .acts) {
+    margin-inline: 0;
   }
-  body header figure {
-    align-self: end;
-    margin: 0;
-    padding: 0;
+  header .acts {
+    justify-content: flex-start;
   }
-  body header .portrait {
-    width: auto;
-    max-width: 100%;
+  header .acts .btn {
+    flex: 0 0 auto;
+    padding-inline: 1.2rem;
   }
-  body header .portrait .frame img {
-    width: auto;
-    height: calc(100svh - 80px);
-    min-height: 446px;
-    max-height: 780px;
-    max-width: 100%;
-    margin: 0;
-    object-fit: contain;
-    object-position: bottom;
+  #emblem {
+    top: auto;
+    left: auto;
+    right: 0;
+    bottom: 0.75rem;
   }
 }
-header + section {
-  border-top: 0;
-}
-@media (min-width: 761px) {
-  body header {
-    height: calc(100svh - 55px);
-  }
-  body header .portrait {
-    transform: scale(1.07);
-    transform-origin: bottom center;
-  }
-}
-@media (max-width: 760px) {
-  body header {
-    display: flex;
-    flex-direction: column;
+@media (orientation: landscape) and (max-height: 500px) {
+  header {
     height: auto;
     min-height: 0;
-    gap: 0;
-    padding: 0 1.25rem 2rem;
-    text-align: center;
+    max-height: none;
+    padding-block: 0.5rem 1rem;
   }
-  body header figure {
-    order: -1;
-    display: grid;
-    justify-items: center;
-    width: 100%;
-    margin: 0;
-    padding: 0.75rem 0 0;
+  .portrait img {
+    height: calc(100svh - 70px);
+    min-height: 260px;
   }
-  body header .portrait {
-    width: auto;
-    max-width: 100%;
+  header h1 {
+    font-size: 3rem;
   }
-  body header .portrait .frame img {
-    width: auto;
-    max-width: 100%;
-    height: clamp(270px, 46svh, 440px);
-    margin: 0;
-    object-fit: contain;
+  header .title,
+  header .quote {
+    font-size: 1rem;
   }
-  body header .intro {
-    position: relative;
-    z-index: 2;
-    margin-top: -3rem;
-    padding: 0;
+  header .intro p:not(.title, .quote, .acts) {
+    font-size: 0.85rem;
   }
-  body header .intro h1 {
-    padding: 0;
-    font-size: clamp(3rem, 17vw, 4.8rem);
-  }
-  body header .title {
-    font-size: 1.05rem;
-    margin-bottom: 0.9rem;
-  }
-  body header .quote {
-    font-size: 1.1rem;
-    margin-bottom: 0.75rem;
-  }
-  body header .intro p {
-    margin-inline: auto;
-    max-width: 34ch;
-  }
-  body header .acts {
-    justify-content: center;
-    max-width: none;
-    margin-top: 1.25rem;
-  }
-  body header figure #emblem {
-    top: 0.75rem;
-    left: 0;
-    right: auto;
-    bottom: auto;
-  }
-  body header figure .mask {
-    width: 34px;
-  }
-}
-@media (max-width: 760px) {
-  body header {
-    padding-bottom: 1.5rem;
-  }
-  body header .acts {
-    flex-wrap: nowrap;
-    width: 100%;
-  }
-  body header .acts .btn {
-    flex: 1 1 0;
-    padding-inline: 0.5rem;
-  }
-  body header .intro > p:not(.title, .quote, .acts) {
-    font-size: 0.92rem;
+  header .acts {
+    margin-top: 0.75rem;
   }
 }
 .portrait .aura {
@@ -1489,4 +1067,12 @@ header + section {
   transform-origin: bottom center;
   -webkit-mask-image: linear-gradient(#000 70%, transparent 96%);
   mask-image: linear-gradient(#000 70%, transparent 96%);
+}
+html.calm header * {
+  animation: none !important;
+}
+#emblem {
+  background: none;
+  border: 0;
+  cursor: pointer;
 }

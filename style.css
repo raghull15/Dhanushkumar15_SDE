@@ -1392,3 +1392,97 @@ header::before {
     object-position: bottom;
   }
 }
+header + section {
+  border-top: 0;
+}
+@media (min-width: 761px) {
+  body header {
+    height: calc(100svh - 55px);
+  }
+  body header .portrait {
+    transform: scale(1.07);
+    transform-origin: bottom center;
+  }
+}
+@media (max-width: 760px) {
+  body header {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    min-height: 0;
+    gap: 0;
+    padding: 0 1.25rem 2rem;
+    text-align: center;
+  }
+  body header figure {
+    order: -1;
+    display: grid;
+    justify-items: center;
+    width: 100%;
+    margin: 0;
+    padding: 0.75rem 0 0;
+  }
+  body header .portrait {
+    width: auto;
+    max-width: 100%;
+  }
+  body header .portrait .frame img {
+    width: auto;
+    max-width: 100%;
+    height: clamp(270px, 46svh, 440px);
+    margin: 0;
+    object-fit: contain;
+  }
+  body header .intro {
+    position: relative;
+    z-index: 2;
+    margin-top: -3rem;
+    padding: 0;
+  }
+  body header .intro h1 {
+    padding: 0;
+    font-size: clamp(3rem, 17vw, 4.8rem);
+  }
+  body header .title {
+    font-size: 1.05rem;
+    margin-bottom: 0.9rem;
+  }
+  body header .quote {
+    font-size: 1.1rem;
+    margin-bottom: 0.75rem;
+  }
+  body header .intro p {
+    margin-inline: auto;
+    max-width: 34ch;
+  }
+  body header .acts {
+    justify-content: center;
+    max-width: none;
+    margin-top: 1.25rem;
+  }
+  body header figure #emblem {
+    top: 0.75rem;
+    left: 0;
+    right: auto;
+    bottom: auto;
+  }
+  body header figure .mask {
+    width: 34px;
+  }
+}
+@media (max-width: 760px) {
+  body header {
+    padding-bottom: 1.5rem;
+  }
+  body header .acts {
+    flex-wrap: nowrap;
+    width: 100%;
+  }
+  body header .acts .btn {
+    flex: 1 1 0;
+    padding-inline: 0.5rem;
+  }
+  body header .intro > p:not(.title, .quote, .acts) {
+    font-size: 0.92rem;
+  }
+}

@@ -621,24 +621,42 @@ if (portrait) {
     );
   });
   portrait.addEventListener("pointerleave", calm);
-  const card = document.createElement("div");
-  card.className = "hello-card";
-  card.setAttribute("aria-live", "polite");
-  card.innerHTML =
-    "<strong>Hey, I\u2019m Dhanush.</strong><span>Developer &amp; Creative Builder.</span><span>I build digital experiences.</span>";
-  portrait.after(card);
-  const step = (out) => {
-    portrait.classList.toggle("out", out);
-    card.classList.toggle("show", out);
-    portrait.setAttribute("aria-pressed", out);
-  };
-  portrait.setAttribute("aria-label", "Step out of the frame");
-  portrait.setAttribute("aria-pressed", "false");
-  portrait.addEventListener("click", () =>
-    step(!portrait.classList.contains("out")),
-  );
-  addEventListener("keydown", (event) => {
-    if (event.key === "Escape") step(false);
+  portrait.addEventListener("click", () => {
+    const img = frameEl.querySelector("img");
+    if (still || !img.naturalWidth || portrait.querySelector(".aura")) return;
+    const layers = [
+      { blur: 18, scale: 1.08, peak: 1 },
+      { blur: 3, scale: 1.022, peak: 1 },
+    ];
+    layers.forEach(({ blur, scale, peak }) => {
+      const canvas = document.createElement("canvas");
+      canvas.className = "aura";
+      canvas.width = img.naturalWidth;
+      canvas.height = img.naturalHeight;
+      canvas.style.cssText = `left:${frameEl.offsetLeft}px;top:${frameEl.offsetTop}px;width:${frameEl.offsetWidth}px;height:${frameEl.offsetHeight}px;filter:blur(${blur}px)`;
+      const ctx = canvas.getContext("2d");
+      ctx.drawImage(img, 0, 0);
+      ctx.globalCompositeOperation = "source-in";
+      const light = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+      light.addColorStop(0, "#d8fff0");
+      light.addColorStop(0.45, "#36e29a");
+      light.addColorStop(1, "#1aa6b7");
+      ctx.fillStyle = light;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      portrait.append(canvas);
+      canvas.animate(
+        [
+          { opacity: 0, transform: "scale(1)" },
+          { opacity: peak, transform: `scale(${scale})`, offset: 0.35 },
+          { opacity: 0, transform: `scale(${scale + 0.02})` },
+        ],
+        {
+          duration: 1600,
+          easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+          fill: "forwards",
+        },
+      ).onfinish = () => canvas.remove();
+    });
   });
   new IntersectionObserver(([e]) =>
     portrait.classList.toggle("paused", !e.isIntersecting),

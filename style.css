@@ -1316,7 +1316,7 @@ header .portrait .frame img {
     inset: 0 -5%;
   }
   header .portrait {
-    max-width: min(440px, 100%);
+    max-width: min(380px, 92%);
   }
 }
 @media (min-width: 1100px) {
@@ -1348,7 +1348,7 @@ header::before {
     font-size: clamp(3.2rem, min(9vw, 18vh), 8rem);
   }
   header .portrait {
-    max-width: clamp(300px, calc((100vh - 130px) * 0.8), 560px);
+    max-width: clamp(260px, calc((100vh - 130px) * 0.75), 460px);
   }
 }
 .portrait .flame {
@@ -1358,16 +1358,4 @@ header::before {
   z-index: -1;
   max-width: none;
   pointer-events: none;
-}
-@media (min-width: 761px) {
-  header {
-    padding-top: 0.5rem;
-  }
-  header .intro {
-    align-self: start;
-    padding-top: 5rem;
-  }
-  header .portrait .frame img {
-    margin-top: -10%;
-  }
 }
